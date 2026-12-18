@@ -14,6 +14,7 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
+    
     allow_origins=["*"],
     allow_credentials=True,
     allow_methods=["*"],
@@ -77,6 +78,12 @@ async def get_state():
         state = environment.simulation.snapshot()
     state["running"] = running
     return state
+
+
+@app.get("/api/simulation/status")
+async def get_simulation_status():
+    async with lock:
+        return {"running": running, "current_state": environment.simulation.snapshot()}
 
 
 @app.websocket("/ws/simulation")
