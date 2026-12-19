@@ -1,5 +1,6 @@
 from __future__ import annotations
 import asyncio
+import os
 
 from fastapi import FastAPI, HTTPException, WebSocket, WebSocketDisconnect
 from fastapi.middleware.cors import CORSMiddleware
@@ -14,9 +15,15 @@ app = FastAPI(
 )
 app.add_middleware(
     CORSMiddleware,
-    
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=[
+        origin.strip()
+        for origin in os.getenv(
+            "CORS_ORIGINS",
+            "http://localhost:5173,http://127.0.0.1:5173",
+        ).split(",")
+        if origin.strip()
+    ],
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -24,11 +31,20 @@ app.add_middleware(
 environment = EcoTwinEnv()
 running = True
 lock = asyncio.Lock()
+STREAM_INTERVAL_SECONDS = float(os.getenv("STREAM_INTERVAL_SECONDS", "0.5"))
+MAX_STREAM_STEP = int(os.getenv("MAX_STREAM_STEP", "1000"))
 
 
 @app.get("/api/health")
 async def health():
-    return {"status": "ok", "running": running}
+    async with lock:
+        snapshot = environment.simulation.snapshot()
+    return {
+        "status": "ok",
+        "running": running,
+        "step": snapshot["step"],
+        "max_step": environment.simulation.max_step,
+    }
 
 
 @app.post("/api/simulation/reset")
@@ -66,10 +82,38 @@ async def set_control(intersection_id: str, phase: int):
     if phase < 0 or phase > 3:
         raise HTTPException(status_code=422, detail="phase must be between 0 and 3")
     async with lock:
-        changed = environment.simulation.set_phase(intersection_id, phase)
+        try:
+            changed = environment.simulation.set_phase(intersection_id, phase)
+        except (TypeError, ValueError) as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
         state = environment.simulation.snapshot()
+        if not changed:
+            raise HTTPException(status_code=404, detail="intersection not found")
     state["running"] = running
     return {"changed": changed, "simulation": state}
+
+
+@app.post("/api/simulation/pause")
+async def pause_simulation():
+    global running
+    async with lock:
+        running = False
+        snapshot = environment.simulation.snapshot()
+    snapshot["running"] = False
+    return {"running": False, "simulation": snapshot}
+
+
+@app.post("/api/simulation/resume")
+async def resume_simulation():
+    global running
+    async with lock:
+        if environment.simulation.step_count >= environment.simulation.max_step:
+            state = environment.simulation.reset()
+        else:
+            state = environment.simulation.snapshot()
+        running = True
+    state["running"] = True
+    return {"running": True, "simulation": state}
 
 
 @app.get("/api/simulation/state")
@@ -93,7 +137,23 @@ async def simulation_stream(websocket: WebSocket):
     try:
         while True:
             async with lock:
-                if not running:
+                is_running = running
+            if not is_running:
+                await asyncio.sleep(STREAM_INTERVAL_SECONDS)
+                continue
+            async with lock:
+                if environment.simulation.step_count >= min(
+                    MAX_STREAM_STEP,
+                    environment.simulation.max_step,
+                ):
+                    running = False
+                    state = environment.simulation.snapshot()
+                    state["running"] = False
+                    await websocket.send_json({
+                        "reward": 0.0,
+                        "done": True,
+                        "simulation": state,
+                    })
                     break
                 _, reward, done, state = environment.step(0)
                 state["running"] = not done
@@ -102,6 +162,6 @@ async def simulation_stream(websocket: WebSocket):
             await websocket.send_json({"reward": reward, "done": done, "simulation": state})
             if done:
                 break
-            await asyncio.sleep(0.5)
-    except WebSocketDisconnect:
+            await asyncio.sleep(STREAM_INTERVAL_SECONDS)
+    except (WebSocketDisconnect, RuntimeError):
         return

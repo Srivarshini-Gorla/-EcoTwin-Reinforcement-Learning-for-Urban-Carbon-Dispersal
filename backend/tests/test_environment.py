@@ -1,4 +1,6 @@
 from app.rl_environment import EcoTwinEnv
+from app.simulation import CitySimulation
+import pytest
 
 
 def test_environment_reset_and_step():
@@ -11,3 +13,36 @@ def test_environment_reset_and_step():
     assert isinstance(reward, float)
     assert done is False
     assert state["step"] == 1
+
+
+def test_environment_rejects_invalid_actions():
+    environment = EcoTwinEnv(seed=7)
+    with pytest.raises(ValueError):
+        environment.step(-1)
+    with pytest.raises(ValueError):
+        environment.step(environment.action_space)
+
+
+def test_environment_done_at_configured_limit():
+    environment = EcoTwinEnv(seed=3, max_step=2)
+    environment.reset()
+    _, _, done, _ = environment.step(0)
+    assert done is False
+    _, _, done, state = environment.step(0)
+    assert done is True
+    assert state["step"] == 2
+
+
+def test_simulation_reset_is_deterministic_and_validates_actions():
+    first = CitySimulation(seed=11)
+    first_snapshot = first.reset()
+    first_step = first.step(4)
+
+    second = CitySimulation(seed=11)
+    second.reset()
+    second_step = second.step(4)
+
+    assert first_snapshot["step"] == 0
+    assert first_step["vehicles"] == second_step["vehicles"]
+    with pytest.raises(ValueError):
+        first.step(first.action_space if hasattr(first, "action_space") else 36)

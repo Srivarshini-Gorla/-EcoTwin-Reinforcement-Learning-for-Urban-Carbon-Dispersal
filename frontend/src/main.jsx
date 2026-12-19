@@ -7,6 +7,7 @@ const WS_URL = API_URL.replace(/^http/, "ws");
 
 const emptyState = {
   step: 0,
+  running: false,
   vehicles: [],
   intersections: [],
   carbon_cells: [],
@@ -146,35 +147,91 @@ function App() {
   const [state, setState] = useState(emptyState);
   const [connected, setConnected] = useState(false);
   const [reward, setReward] = useState(0);
+  const [error, setError] = useState("");
+  const reconnectTimer = useRef(null);
 
   useEffect(() => {
-    fetch(`${API_URL}/api/simulation/state`)
-      .then((response) => response.json())
-      .then(setState)
-      .catch(() => setConnected(false));
+    let disposed = false;
+    let socket;
 
-    const socket = new WebSocket(`${WS_URL}/ws/simulation`);
-    socket.onopen = () => setConnected(true);
-    socket.onclose = () => setConnected(false);
-    socket.onmessage = (event) => {
-      const payload = JSON.parse(event.data);
-      setState(payload.simulation);
-      setReward(payload.reward);
+    async function loadState() {
+      try {
+        const response = await fetch(`${API_URL}/api/simulation/state`);
+        if (!response.ok) throw new Error(`State request failed (${response.status})`);
+        setState(await response.json());
+      } catch {
+        setConnected(false);
+      }
+    }
+
+    function connect() {
+      if (disposed) return;
+      socket = new WebSocket(`${WS_URL}/ws/simulation`);
+      socket.onopen = () => setConnected(true);
+      socket.onclose = () => {
+        setConnected(false);
+        reconnectTimer.current = window.setTimeout(connect, 1500);
+      };
+      socket.onerror = () => socket.close();
+      socket.onmessage = (event) => {
+        try {
+          const payload = JSON.parse(event.data);
+          setState(payload.simulation);
+          setReward(payload.reward);
+        } catch {
+          setConnected(false);
+        }
+      };
+    }
+
+    loadState();
+    connect();
+    return () => {
+      disposed = true;
+      window.clearTimeout(reconnectTimer.current);
+      socket?.close();
     };
-    return () => socket.close();
   }, []);
 
   const statusText = useMemo(() => connected ? "System connected" : "Connecting...", [connected]);
 
   async function resetSimulation() {
-    await fetch(`${API_URL}/api/simulation/reset`, { method: "POST" });
+    try {
+      const response = await fetch(`${API_URL}/api/simulation/reset`, { method: "POST" });
+      if (!response.ok) throw new Error("Failed to reset simulation");
+      setState((await response.json()).simulation);
+      setError("");
+    } catch (resetError) {
+      setError(resetError.message);
+    }
   }
 
   async function changePhase(intersectionId, phase) {
-    await fetch(
-      `${API_URL}/api/simulation/control?intersection_id=${encodeURIComponent(intersectionId)}&phase=${phase}`,
-      { method: "POST" },
-    );
+    try {
+      const response = await fetch(
+        `${API_URL}/api/simulation/control?intersection_id=${encodeURIComponent(intersectionId)}&phase=${phase}`,
+        { method: "POST" },
+      );
+      if (!response.ok) throw new Error("Failed to change traffic phase");
+      setState((await response.json()).simulation);
+      setError("");
+    } catch (controlError) {
+      setError(controlError.message);
+    }
+  }
+
+  async function setRunning(running) {
+    try {
+      const response = await fetch(
+        `${API_URL}/api/simulation/${running ? "resume" : "pause"}`,
+        { method: "POST" },
+      );
+      if (!response.ok) throw new Error("Failed to update simulation");
+      setState((await response.json()).simulation);
+      setError("");
+    } catch (runningError) {
+      setError(runningError.message);
+    }
   }
 
   return (
@@ -192,6 +249,14 @@ function App() {
           {statusText}
           <span className="divider" />
           <span>Step {state.step.toLocaleString()}</span>
+          <button
+            className="run-button"
+            type="button"
+            onClick={() => setRunning(!state.running)}
+            aria-label={state.running ? "Pause simulation" : "Resume simulation"}
+          >
+            {state.running ? "Pause" : "Resume"}
+          </button>
         </div>
       </header>
 
@@ -201,6 +266,8 @@ function App() {
         <MetricCard label="Active vehicles" value={state.metrics.active_vehicles} unit="on the grid" tone="blue" />
         <MetricCard label="Agent reward" value={reward.toFixed(2)} unit="multi-objective" tone="purple" />
       </section>
+
+      {error && <div className="error-banner" role="alert">{error}</div>}
 
       <section className="workspace">
         <MapCanvas state={state} />

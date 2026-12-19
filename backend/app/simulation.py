@@ -3,11 +3,14 @@ from __future__ import annotations
 import math
 import random
 from dataclasses import dataclass
-from typing import Iterable
+from typing import Final
 
 
-GRID_SIZE = 3
-VEHICLE_COUNT = 24
+GRID_SIZE: Final = 3
+VEHICLE_COUNT: Final = 24
+WORLD_LIMIT: Final = 0.52
+MAX_STEP: Final = 1000
+PHASE_NAMES: Final = ("north-south", "north-south-yellow", "east-west", "east-west-yellow")
 
 
 @dataclass
@@ -18,6 +21,7 @@ class Vehicle:
     direction: str
     speed: float
     stopped: bool = False
+    wait_time: float = 0.0
 
 
 @dataclass
@@ -27,23 +31,39 @@ class Intersection:
     phase: int = 0
 
     def as_dict(self) -> dict:
-        names = ("north-south", "north-south-yellow", "east-west", "east-west-yellow")
         return {
             "id": f"i-{self.row}-{self.col}",
             "row": self.row,
             "col": self.col,
             "phase": self.phase,
-            "state": names[self.phase],
+            "state": PHASE_NAMES[self.phase],
         }
 
 
 class CitySimulation:
     """Small deterministic traffic and carbon model with a SUMO-like state API."""
 
-    def __init__(self, seed: int = 42, grid_size: int = GRID_SIZE):
+    def __init__(
+        self,
+        seed: int = 42,
+        grid_size: int = GRID_SIZE,
+        vehicle_count: int = VEHICLE_COUNT,
+        max_step: int = MAX_STEP,
+    ):
+        if grid_size < 1:
+            raise ValueError("grid_size must be at least 1")
+        if vehicle_count < 1:
+            raise ValueError("vehicle_count must be at least 1")
+        if max_step < 1:
+            raise ValueError("max_step must be at least 1")
+        self.seed = seed
         self.grid_size = grid_size
+        self.vehicle_count = vehicle_count
+        self.max_step = max_step
         self.random = random.Random(seed)
         self.step_count = 0
+        self.total_wait = 0.0
+        self.total_emissions = 0.0
         self.intersections = [
             Intersection(row=row, col=col)
             for row in range(grid_size)
@@ -57,11 +77,14 @@ class CitySimulation:
                 direction=("N", "S", "E", "W")[index % 4],
                 speed=self.random.uniform(0.018, 0.045),
             )
-            for index in range(VEHICLE_COUNT)
+            for index in range(vehicle_count)
         ]
 
     def reset(self) -> dict:
+        self.random.seed(self.seed)
         self.step_count = 0
+        self.total_wait = 0.0
+        self.total_emissions = 0.0
         for intersection in self.intersections:
             intersection.phase = 0
         for index, vehicle in enumerate(self.vehicles):
@@ -70,28 +93,37 @@ class CitySimulation:
             vehicle.direction = ("N", "S", "E", "W")[index % 4]
             vehicle.speed = self.random.uniform(0.018, 0.045)
             vehicle.stopped = False
+            vehicle.wait_time = 0.0
         return self.snapshot()
 
     def set_phase(self, intersection_id: str, phase: int) -> bool:
+        if not isinstance(phase, int):
+            raise TypeError("phase must be an integer")
+        if phase < 0 or phase > 3:
+            raise ValueError("phase must be between 0 and 3")
         for intersection in self.intersections:
             if intersection.as_dict()["id"] == intersection_id:
-                intersection.phase = max(0, min(3, phase))
+                intersection.phase = phase
                 return True
         return False
 
     def set_all_phases(self, phase: int) -> None:
-        phase = max(0, min(3, phase))
+        if not isinstance(phase, int):
+            raise TypeError("phase must be an integer")
+        if phase < 0 or phase > 3:
+            raise ValueError("phase must be between 0 and 3")
         for intersection in self.intersections:
             intersection.phase = phase
 
     def step(self, action: int = 0) -> dict:
-        self.step_count += 1
-
+        if not isinstance(action, int):
+            raise TypeError("action must be an integer")
         if action < 0:
-            action = 0
-        if action >= len(self.intersections) * 4:
-            action = len(self.intersections) * 4 - 1
-
+            raise ValueError("action must be non-negative")
+        action_space = len(self.intersections) * 4
+        if action >= action_space:
+            raise ValueError(f"action must be between 0 and {action_space - 1}")
+        self.step_count += 1
         if action:
             intersection_index = action // 4
             intersection = self.intersections[intersection_index]
@@ -107,12 +139,16 @@ class CitySimulation:
                 else intersection.phase in (0, 1)
             )
             near_light = math.hypot(
-                vehicle.x - (intersection.col / self.grid_size - 0.5),
-                vehicle.y - (intersection.row / self.grid_size - 0.5),
+                vehicle.x - self.intersection_position(intersection.col),
+                vehicle.y - self.intersection_position(intersection.row),
             ) < 0.075
             vehicle.stopped = red_phase and near_light
 
             effective_speed = 0.0 if vehicle.stopped else vehicle.speed
+            if vehicle.stopped:
+                vehicle.wait_time += 1.0
+            else:
+                vehicle.wait_time = max(0.0, vehicle.wait_time - 0.15)
             if vehicle.direction == "N":
                 vehicle.y -= effective_speed
             elif vehicle.direction == "S":
@@ -122,27 +158,32 @@ class CitySimulation:
             else:
                 vehicle.x -= effective_speed
 
-            if vehicle.x > 0.52:
-                vehicle.x = -0.52
-            if vehicle.x < -0.52:
-                vehicle.x = 0.52
-            if vehicle.y > 0.52:
-                vehicle.y = -0.52
-            if vehicle.y < -0.52:
-                vehicle.y = 0.52
+            if vehicle.x > WORLD_LIMIT:
+                vehicle.x = -WORLD_LIMIT
+            if vehicle.x < -WORLD_LIMIT:
+                vehicle.x = WORLD_LIMIT
+            if vehicle.y > WORLD_LIMIT:
+                vehicle.y = -WORLD_LIMIT
+            if vehicle.y < -WORLD_LIMIT:
+                vehicle.y = WORLD_LIMIT
 
             total_wait += 1.0 if vehicle.stopped else 0.0
             total_emissions += (2.0 if vehicle.stopped else effective_speed * 12.0)
 
+        self.total_wait += total_wait
+        self.total_emissions += total_emissions
         return self.snapshot(total_wait, total_emissions)
 
     def nearest_intersection(self, vehicle: Vehicle) -> Intersection:
         def distance(intersection: Intersection) -> float:
-            cx = intersection.col / self.grid_size - 0.5 + 1 / (2 * self.grid_size)
-            cy = intersection.row / self.grid_size - 0.5 + 1 / (2 * self.grid_size)
+            cx = self.intersection_position(intersection.col)
+            cy = self.intersection_position(intersection.row)
             return math.hypot(vehicle.x - cx, vehicle.y - cy)
 
         return min(self.intersections, key=distance)
+
+    def intersection_position(self, index: int) -> float:
+        return -0.5 + (index + 0.5) / self.grid_size
 
     def snapshot(self, total_wait: float = 0.0, total_emissions: float = 0.0) -> dict:
         carbon = self.carbon_cells()
@@ -156,6 +197,7 @@ class CitySimulation:
         ]
         return {
             "step": self.step_count,
+            "done": self.step_count >= self.max_step,
             "running": True,
             "vehicles": [
                 {
@@ -171,10 +213,12 @@ class CitySimulation:
             "intersections": [intersection.as_dict() for intersection in self.intersections],
             "carbon_cells": hotspots,
             "metrics": {
-                "total_co2": round(total_emissions * 0.08 + self.step_count * 0.35, 3),
-                "average_wait": round(total_wait / len(self.vehicles), 3),
+                "total_co2": round(self.total_emissions * 0.08 + self.step_count * 0.35, 3),
+                "average_wait": round(sum(vehicle.wait_time for vehicle in self.vehicles) / len(self.vehicles), 3),
+                "last_step_wait": round(total_wait / len(self.vehicles), 3),
                 "active_vehicles": len([vehicle for vehicle in self.vehicles if not vehicle.stopped]),
                 "stopped_vehicles": len([vehicle for vehicle in self.vehicles if vehicle.stopped]),
+                "throughput": len([vehicle for vehicle in self.vehicles if not vehicle.stopped]) / len(self.vehicles),
             },
         }
 
@@ -182,8 +226,8 @@ class CitySimulation:
         cells = []
         for row in range(self.grid_size):
             for col in range(self.grid_size):
-                cx = col / self.grid_size - 0.5 + 1 / (2 * self.grid_size)
-                cy = row / self.grid_size - 0.5 + 1 / (2 * self.grid_size)
+                cx = self.intersection_position(col)
+                cy = self.intersection_position(row)
                 concentration = sum(
                     math.exp(-((vehicle.x - cx) ** 2 + (vehicle.y - cy) ** 2) * 18)
                     for vehicle in self.vehicles

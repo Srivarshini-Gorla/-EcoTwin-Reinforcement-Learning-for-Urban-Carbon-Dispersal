@@ -39,3 +39,31 @@ def test_control_rejects_invalid_phase():
 
     assert response.status_code == 422
     assert response.json()["detail"] == "phase must be between 0 and 3"
+
+
+def test_control_rejects_unknown_intersection():
+    response = client.post(
+        "/api/simulation/control",
+        params={"intersection_id": "missing", "phase": 1},
+    )
+    assert response.status_code == 404
+    assert response.json()["detail"] == "intersection not found"
+
+
+def test_pause_resume_and_status():
+    client.post("/api/simulation/reset")
+    paused = client.post("/api/simulation/pause")
+    assert paused.status_code == 200
+    assert paused.json()["running"] is False
+
+    paused_step = client.post("/api/simulation/step?action=0")
+    assert paused_step.status_code == 200
+    assert paused_step.json()["running"] is False
+
+    resumed = client.post("/api/simulation/resume")
+    assert resumed.status_code == 200
+    assert resumed.json()["running"] is True
+
+    status = client.get("/api/simulation/status")
+    assert status.status_code == 200
+    assert status.json()["running"] is True

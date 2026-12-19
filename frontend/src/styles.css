@@ -52,6 +52,32 @@ button { font: inherit; }
 .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #6b7f8f; }
 .status-dot.online { background: #55dab7; box-shadow: 0 0 12px #55dab7; }
 .divider { width: 1px; height: 18px; background: #24394b; margin: 0 7px; }
+.run-button {
+  min-width: 64px;
+  margin-left: 6px;
+  padding: 7px 10px;
+  border: 1px solid #294356;
+  border-radius: 7px;
+  color: #b9cbd7;
+  background: #102032;
+  cursor: pointer;
+}
+.run-button:hover { border-color: #4bb69f; color: #dffcf4; }
+.error-banner {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border: 1px solid #6d3d3d;
+  border-radius: 8px;
+  color: #ffd1c7;
+  background: #301919;
+  font-size: 12px;
+}
+.run-button:focus-visible,
+.reset-button:focus-visible,
+.phase-button:focus-visible {
+  outline: 2px solid #55dab7;
+  outline-offset: 2px;
+}
 
 .metric-row {
   display: grid;

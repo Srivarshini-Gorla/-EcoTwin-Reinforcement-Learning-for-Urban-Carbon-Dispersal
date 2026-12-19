@@ -6,11 +6,25 @@ streaming backend, and a React map dashboard.
 
 ## Features
 
-- 3x3 simulated intersection grid with moving vehicles and traffic lights
-- Multi-objective reward based on wait time and localized carbon buildup
-- FastAPI REST endpoints and WebSocket live-state streaming
-- React dashboard with Leaflet-compatible grid map and carbon heatmap
-- Docker support for reproducible startup
+- Deterministic 3x3 traffic grid with 24 vehicles and 36 RL control actions
+- Vehicle wait-time decay, cumulative emissions, throughput, and carbon-hotspot metrics
+- Gym-style observations and a multi-objective reinforcement-learning reward
+- FastAPI REST control endpoints and reconnectable WebSocket state streaming
+- Pause, resume, reset, and per-intersection traffic-light controls
+- Responsive React dashboard with vehicle, stopped-vehicle, and carbon heatmap visualization
+- Docker support with backend health checks and configurable CORS streaming
+
+## API
+
+- `GET /api/health` - service and simulation status
+- `GET /api/simulation/state` - complete dashboard snapshot
+- `GET /api/simulation/status` - running state and current snapshot
+- `POST /api/simulation/reset` - reset the deterministic simulation
+- `POST /api/simulation/pause` - pause live and WebSocket stepping
+- `POST /api/simulation/resume` - resume or reset a completed episode
+- `POST /api/simulation/step?action=<0-35>` - execute one RL action
+- `POST /api/simulation/control?intersection_id=i-0-0&phase=<0-3>` - set one light
+- `WS /ws/simulation` - live simulation and reward stream
 
 ## Quick start
 
