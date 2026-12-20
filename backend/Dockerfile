@@ -1,4 +1,5 @@
 FROM python:3.11-slim
+# Install only the backend dependencies needed to serve EcoTwin over HTTP and WebSocket.
 
 WORKDIR /app
 COPY requirements.txt .

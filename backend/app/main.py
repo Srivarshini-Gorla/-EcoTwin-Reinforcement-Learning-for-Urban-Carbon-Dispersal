@@ -1,4 +1,6 @@
 from __future__ import annotations
+
+# API module: exposes REST controls and a reconnectable live simulation stream.
 import asyncio
 import os
 

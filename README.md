@@ -49,3 +49,8 @@ npm run dev
 ```
 
 Open `http://localhost:5173`.
+
+## Development notes
+
+The backend is deterministic at the simulation level, so repeated seeds produce
+repeatable vehicle and reward trajectories for tests and local demonstrations.

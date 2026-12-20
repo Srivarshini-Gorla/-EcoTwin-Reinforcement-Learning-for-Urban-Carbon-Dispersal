@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+# Deterministic traffic model: moves vehicles and calculates carbon hotspot data.
+
 import math
 import random
 from dataclasses import dataclass

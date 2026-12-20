@@ -1,4 +1,5 @@
 services:
+  # EcoTwin's backend and frontend run together with host-accessible local ports.
   backend:
     build: ./backend
     ports:

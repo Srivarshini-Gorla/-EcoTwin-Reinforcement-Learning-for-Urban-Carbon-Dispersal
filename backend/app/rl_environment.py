@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+# Gym-style adapter: converts the deterministic city state into RL observations.
+
 from typing import Final
 
 import numpy as np

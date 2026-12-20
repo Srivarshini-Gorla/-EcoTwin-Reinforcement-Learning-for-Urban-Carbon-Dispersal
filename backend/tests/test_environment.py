@@ -2,6 +2,8 @@ from app.rl_environment import EcoTwinEnv
 from app.simulation import CitySimulation
 import pytest
 
+# Environment coverage: verify observations, rewards, actions, and episode boundaries.
+
 
 def test_environment_reset_and_step():
     environment = EcoTwinEnv(seed=7)

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
+// Dashboard module: renders live simulation metrics, controls, and vehicle map.
 import { createRoot } from "react-dom/client";
 import "./styles.css";
 

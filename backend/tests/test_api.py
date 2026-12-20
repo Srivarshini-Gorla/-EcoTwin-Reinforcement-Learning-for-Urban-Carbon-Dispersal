@@ -1,5 +1,7 @@
 from fastapi.testclient import TestClient
 
+# API coverage: validate health, controls, streaming prerequisites, and error responses.
+
 from app.main import app
 
 
