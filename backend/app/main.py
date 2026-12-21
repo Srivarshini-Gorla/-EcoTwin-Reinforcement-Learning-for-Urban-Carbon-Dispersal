@@ -10,8 +10,8 @@ from .rl_environment import EcoTwinEnv
 
 app = FastAPI(
     title="EcoTwin API",
-    version="1.0.0",
-    description="Live traffic, carbon, and reinforcement-learning control API",
+    version="1.1.0",
+    description="Real-time urban traffic, carbon, and reinforcement-learning control API",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -35,6 +35,13 @@ STREAM_INTERVAL_SECONDS = float(os.getenv("STREAM_INTERVAL_SECONDS", "0.5"))
 MAX_STREAM_STEP = int(os.getenv("MAX_STREAM_STEP", "1000"))
 
 
+def attach_running_state(state: dict, is_running: bool) -> dict:
+    """Attach a consistent runtime status without mutating shared snapshots."""
+    result = dict(state)
+    result["running"] = is_running
+    return result
+
+
 @app.get("/api/health")
 async def health():
     async with lock:
@@ -44,6 +51,23 @@ async def health():
         "running": running,
         "step": snapshot["step"],
         "max_step": environment.simulation.max_step,
+        "stream_interval_seconds": STREAM_INTERVAL_SECONDS,
+    }
+
+
+@app.get("/api/simulation/config")
+async def get_simulation_config():
+    async with lock:
+        snapshot = environment.simulation.snapshot()
+    return {
+        "action_space": environment.action_space,
+        "observation_size": environment.observation_size,
+        "grid_size": environment.simulation.grid_size,
+        "vehicle_count": environment.simulation.vehicle_count,
+        "max_step": environment.simulation.max_step,
+        "stream_limit": min(MAX_STREAM_STEP, environment.simulation.max_step),
+        "stream_interval_seconds": STREAM_INTERVAL_SECONDS,
+        "current_step": snapshot["step"],
     }
 
 
@@ -53,8 +77,7 @@ async def reset_simulation():
     async with lock:
         running = True
         state = environment.reset()
-    snapshot = environment.simulation.snapshot()
-    snapshot["running"] = True
+    snapshot = attach_running_state(environment.simulation.snapshot(), True)
     return {"state": state.tolist(), "simulation": snapshot}
 
 
@@ -68,12 +91,11 @@ async def step_simulation(action: int = 0):
         )
     async with lock:
         if not running:
-            snapshot = environment.simulation.snapshot()
-            snapshot["running"] = False
+            snapshot = attach_running_state(environment.simulation.snapshot(), False)
             return {"running": False, "simulation": snapshot}
         _, reward, done, state = environment.step(action)
         running = not done
-    state["running"] = running
+    state = attach_running_state(state, running)
     return {"reward": reward, "done": done, "running": running, "simulation": state}
 
 
