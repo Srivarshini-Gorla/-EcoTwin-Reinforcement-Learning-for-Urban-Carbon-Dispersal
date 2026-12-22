@@ -1,0 +1,362 @@
+{
+  "intersections": {
+    "A0": {
+      "x": 200.0,
+      "y": 200.0,
+      "program": "0",
+      "num_phases": 4,
+      "phase_states": [
+        "GGggrrrrGGggrrrr",
+        "yyyyrrrryyyyrrrr",
+        "rrrrGGggrrrrGGgg",
+        "rrrryyyyrrrryyyy"
+      ],
+      "phase_durations": [
+        42.0,
+        3.0,
+        42.0,
+        3.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 42.0,
+      "controlled_lanes": [
+        "A1A0_0",
+        "B0A0_0",
+        "bottom0A0_0",
+        "left0A0_0"
+      ]
+    },
+    "A1": {
+      "x": 200.0,
+      "y": 400.0,
+      "program": "0",
+      "num_phases": 4,
+      "phase_states": [
+        "GGggrrrrGGggrrrr",
+        "yyyyrrrryyyyrrrr",
+        "rrrrGGggrrrrGGgg",
+        "rrrryyyyrrrryyyy"
+      ],
+      "phase_durations": [
+        42.0,
+        3.0,
+        42.0,
+        3.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 42.0,
+      "controlled_lanes": [
+        "top0A1_0",
+        "B1A1_0",
+        "A0A1_0",
+        "left1A1_0"
+      ]
+    },
+    "B0": {
+      "x": 400.0,
+      "y": 200.0,
+      "program": "0",
+      "num_phases": 4,
+      "phase_states": [
+        "GGggrrrrGGggrrrr",
+        "yyyyrrrryyyyrrrr",
+        "rrrrGGggrrrrGGgg",
+        "rrrryyyyrrrryyyy"
+      ],
+      "phase_durations": [
+        42.0,
+        3.0,
+        42.0,
+        3.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 42.0,
+      "controlled_lanes": [
+        "B1B0_0",
+        "right0B0_0",
+        "bottom1B0_0",
+        "A0B0_0"
+      ]
+    },
+    "B1": {
+      "x": 400.0,
+      "y": 400.0,
+      "program": "0",
+      "num_phases": 4,
+      "phase_states": [
+        "GGggrrrrGGggrrrr",
+        "yyyyrrrryyyyrrrr",
+        "rrrrGGggrrrrGGgg",
+        "rrrryyyyrrrryyyy"
+      ],
+      "phase_durations": [
+        42.0,
+        3.0,
+        42.0,
+        3.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 42.0,
+      "controlled_lanes": [
+        "top1B1_0",
+        "right1B1_0",
+        "B0B1_0",
+        "A1B1_0"
+      ]
+    },
+    "bottom0": {
+      "x": 200.0,
+      "y": 0.0,
+      "program": "0",
+      "num_phases": 3,
+      "phase_states": [
+        "G",
+        "y",
+        "r"
+      ],
+      "phase_durations": [
+        82.0,
+        3.0,
+        5.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 82.0,
+      "controlled_lanes": [
+        "A0bottom0_0"
+      ]
+    },
+    "bottom1": {
+      "x": 400.0,
+      "y": 0.0,
+      "program": "0",
+      "num_phases": 3,
+      "phase_states": [
+        "G",
+        "y",
+        "r"
+      ],
+      "phase_durations": [
+        82.0,
+        3.0,
+        5.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 82.0,
+      "controlled_lanes": [
+        "B0bottom1_0"
+      ]
+    },
+    "left0": {
+      "x": 0.0,
+      "y": 200.0,
+      "program": "0",
+      "num_phases": 3,
+      "phase_states": [
+        "G",
+        "y",
+        "r"
+      ],
+      "phase_durations": [
+        82.0,
+        3.0,
+        5.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 82.0,
+      "controlled_lanes": [
+        "A0left0_0"
+      ]
+    },
+    "left1": {
+      "x": 0.0,
+      "y": 400.0,
+      "program": "0",
+      "num_phases": 3,
+      "phase_states": [
+        "G",
+        "y",
+        "r"
+      ],
+      "phase_durations": [
+        82.0,
+        3.0,
+        5.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 82.0,
+      "controlled_lanes": [
+        "A1left1_0"
+      ]
+    },
+    "right0": {
+      "x": 600.0,
+      "y": 200.0,
+      "program": "0",
+      "num_phases": 3,
+      "phase_states": [
+        "G",
+        "y",
+        "r"
+      ],
+      "phase_durations": [
+        82.0,
+        3.0,
+        5.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 82.0,
+      "controlled_lanes": [
+        "B0right0_0"
+      ]
+    },
+    "right1": {
+      "x": 600.0,
+      "y": 400.0,
+      "program": "0",
+      "num_phases": 3,
+      "phase_states": [
+        "G",
+        "y",
+        "r"
+      ],
+      "phase_durations": [
+        82.0,
+        3.0,
+        5.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 82.0,
+      "controlled_lanes": [
+        "B1right1_0"
+      ]
+    },
+    "top0": {
+      "x": 200.0,
+      "y": 600.0,
+      "program": "0",
+      "num_phases": 3,
+      "phase_states": [
+        "G",
+        "y",
+        "r"
+      ],
+      "phase_durations": [
+        82.0,
+        3.0,
+        5.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 82.0,
+      "controlled_lanes": [
+        "A1top0_0"
+      ]
+    },
+    "top1": {
+      "x": 400.0,
+      "y": 600.0,
+      "program": "0",
+      "num_phases": 3,
+      "phase_states": [
+        "G",
+        "y",
+        "r"
+      ],
+      "phase_durations": [
+        82.0,
+        3.0,
+        5.0
+      ],
+      "current_phase": 0,
+      "time_to_switch": 82.0,
+      "controlled_lanes": [
+        "B1top1_0"
+      ]
+    }
+  },
+  "last_metrics": {
+    "A0": {
+      "halting": 11,
+      "vehicles": 13,
+      "waiting_time": 95.0,
+      "co2_mg_per_s": 20956.1,
+      "phase": 0
+    },
+    "A1": {
+      "halting": 2,
+      "vehicles": 7,
+      "waiting_time": 43.0,
+      "co2_mg_per_s": 9464.09,
+      "phase": 2
+    },
+    "B0": {
+      "halting": 2,
+      "vehicles": 7,
+      "waiting_time": 25.0,
+      "co2_mg_per_s": 8650.44,
+      "phase": 2
+    },
+    "B1": {
+      "halting": 3,
+      "vehicles": 9,
+      "waiting_time": 43.0,
+      "co2_mg_per_s": 13987.1,
+      "phase": 2
+    },
+    "bottom0": {
+      "halting": 0,
+      "vehicles": 0,
+      "waiting_time": 0.0,
+      "co2_mg_per_s": 0.0,
+      "phase": 0
+    },
+    "bottom1": {
+      "halting": 0,
+      "vehicles": 1,
+      "waiting_time": 0.0,
+      "co2_mg_per_s": 3987.24,
+      "phase": 0
+    },
+    "left0": {
+      "halting": 0,
+      "vehicles": 0,
+      "waiting_time": 0.0,
+      "co2_mg_per_s": 0.0,
+      "phase": 0
+    },
+    "left1": {
+      "halting": 0,
+      "vehicles": 0,
+      "waiting_time": 0.0,
+      "co2_mg_per_s": 0.0,
+      "phase": 0
+    },
+    "right0": {
+      "halting": 0,
+      "vehicles": 2,
+      "waiting_time": 0.0,
+      "co2_mg_per_s": 7319.46,
+      "phase": 0
+    },
+    "right1": {
+      "halting": 0,
+      "vehicles": 2,
+      "waiting_time": 0.0,
+      "co2_mg_per_s": 2942.21,
+      "phase": 0
+    },
+    "top0": {
+      "halting": 0,
+      "vehicles": 0,
+      "waiting_time": 0.0,
+      "co2_mg_per_s": 0.0,
+      "phase": 0
+    },
+    "top1": {
+      "halting": 0,
+      "vehicles": 1,
+      "waiting_time": 0.0,
+      "co2_mg_per_s": 0.0,
+      "phase": 0
+    }
+  }
+}
