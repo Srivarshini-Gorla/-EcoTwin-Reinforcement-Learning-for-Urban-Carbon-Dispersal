@@ -50,7 +50,13 @@ npm run dev
 
 Open `http://localhost:5173`.
 
+The dashboard requires Node.js 18 or newer and npm 9 or newer. To run both
+services in containers, use `docker compose up --build` from the project root.
+
 ## Development notes
 
 The backend is deterministic at the simulation level, so repeated seeds produce
 repeatable vehicle and reward trajectories for tests and local demonstrations.
+Set `CORS_ORIGINS` to a comma-separated list when serving the dashboard from a
+different origin. `STREAM_INTERVAL_SECONDS` controls update frequency, while
+`MAX_STREAM_STEP` caps automatic WebSocket stepping for long-running sessions.

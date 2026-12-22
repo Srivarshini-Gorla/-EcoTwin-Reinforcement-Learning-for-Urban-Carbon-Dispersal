@@ -31,8 +31,9 @@ class EcoTwinEnv:
         return self._observation(state)
 
     def step(self, action: int) -> tuple[np.ndarray, float, bool, dict]:
-        if not isinstance(action, int):
+        if not isinstance(action, (int, np.integer)):
             raise TypeError("action must be an integer")
+        action = int(action)
         if action < 0 or action >= self.action_space:
             raise ValueError(
                 f"action must be between 0 and {self.action_space - 1}"

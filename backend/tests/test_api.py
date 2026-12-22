@@ -58,6 +58,10 @@ def test_pause_resume_and_status():
     assert paused.status_code == 200
     assert paused.json()["running"] is False
 
+    status = client.get("/api/simulation/status")
+    assert status.status_code == 200
+    assert status.json()["current_state"]["running"] is False
+
     paused_step = client.post("/api/simulation/step?action=0")
     assert paused_step.status_code == 200
     assert paused_step.json()["running"] is False

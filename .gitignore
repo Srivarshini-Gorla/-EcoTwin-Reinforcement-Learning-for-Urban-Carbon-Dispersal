@@ -7,3 +7,9 @@ node_modules/
 dist/
 .vscode/
 # EcoTwin ignores local environments, caches, secrets, and generated frontend artifacts.
+.coverage
+.coverage.*
+.mypy_cache/
+.ruff_cache/
+coverage/
+npm-debug.log*

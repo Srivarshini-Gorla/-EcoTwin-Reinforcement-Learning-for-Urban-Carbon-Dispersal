@@ -230,3 +230,13 @@ button { font: inherit; }
   .workspace { min-height: 0; }
   .map-panel { height: 390px; }
 }
+
+@media (forced-colors: active) {
+  .run-button, .reset-button, .phase-button, .metric-card,
+  .map-panel, .controls-panel, .intersection-card {
+    border-color: ButtonText;
+  }
+  .status-dot.online, .signal .green.on, .signal .yellow.on {
+    outline: 1px solid Highlight;
+  }
+}

@@ -151,7 +151,8 @@ async def get_state():
 @app.get("/api/simulation/status")
 async def get_simulation_status():
     async with lock:
-        return {"running": running, "current_state": environment.simulation.snapshot()}
+        snapshot = attach_running_state(environment.simulation.snapshot(), running)
+        return {"running": running, "current_state": snapshot}
 
 
 @app.websocket("/ws/simulation")

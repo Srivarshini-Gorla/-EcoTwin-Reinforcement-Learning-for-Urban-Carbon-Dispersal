@@ -188,6 +188,7 @@ class CitySimulation:
         return -0.5 + (index + 0.5) / self.grid_size
 
     def snapshot(self, total_wait: float = 0.0, total_emissions: float = 0.0) -> dict:
+        """Return a JSON-ready state snapshot with current metrics and carbon hotspots."""
         carbon = self.carbon_cells()
         hotspots = [
             {

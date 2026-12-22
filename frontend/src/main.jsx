@@ -31,13 +31,13 @@ function MetricCard({ label, value, unit, tone }) {
 }
 
 function MapCanvas({ state }) {
-  const mapRef = useRef(null);
   const canvasRef = useRef(null);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const context = canvas.getContext("2d");
+    if (!context) return;
     const width = canvas.width;
     const height = canvas.height;
     context.clearRect(0, 0, width, height);
@@ -87,7 +87,7 @@ function MapCanvas({ state }) {
   }, [state]);
 
   return (
-    <section className="map-panel" ref={mapRef}>
+    <section className="map-panel">
       <div className="panel-heading">
         <div>
           <span className="eyebrow">LIVE DIGITAL TWIN</span>
@@ -159,16 +159,24 @@ function App() {
       try {
         const response = await fetch(`${API_URL}/api/simulation/state`);
         if (!response.ok) throw new Error(`State request failed (${response.status})`);
-        setState(await response.json());
-      } catch {
+        const initialState = await response.json();
+        if (disposed) return;
+        setState(initialState);
+        setError("");
+      } catch (loadError) {
+        if (disposed) return;
         setConnected(false);
+        setError(loadError.message);
       }
     }
 
     function connect() {
       if (disposed) return;
       socket = new WebSocket(`${WS_URL}/ws/simulation`);
-      socket.onopen = () => setConnected(true);
+      socket.onopen = () => {
+        setConnected(true);
+        setError("");
+      };
       socket.onclose = () => {
         setConnected(false);
         reconnectTimer.current = window.setTimeout(connect, 1500);
@@ -181,6 +189,7 @@ function App() {
           setReward(payload.reward);
         } catch {
           setConnected(false);
+          setError("Received an invalid simulation update.");
         }
       };
     }

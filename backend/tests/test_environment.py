@@ -1,5 +1,6 @@
 from app.rl_environment import EcoTwinEnv
 from app.simulation import CitySimulation
+import numpy as np
 import pytest
 
 # Environment coverage: verify observations, rewards, actions, and episode boundaries.
@@ -13,6 +14,17 @@ def test_environment_reset_and_step():
     next_observation, reward, done, state = environment.step(0)
     assert next_observation.shape[0] == environment.observation_size
     assert isinstance(reward, float)
+    assert done is False
+    assert state["step"] == 1
+
+
+def test_environment_accepts_numpy_integer_actions():
+    environment = EcoTwinEnv(seed=7)
+    environment.reset()
+
+    observation, _, done, state = environment.step(np.int64(1))
+
+    assert observation.dtype == np.float32
     assert done is False
     assert state["step"] == 1
 
