@@ -189,6 +189,8 @@ class CitySimulation:
 
     def snapshot(self, total_wait: float = 0.0, total_emissions: float = 0.0) -> dict:
         """Return a JSON-ready state snapshot with current metrics and carbon hotspots."""
+        active_vehicles = sum(not vehicle.stopped for vehicle in self.vehicles)
+        stopped_vehicles = len(self.vehicles) - active_vehicles
         carbon = self.carbon_cells()
         hotspots = [
             {
@@ -219,9 +221,9 @@ class CitySimulation:
                 "total_co2": round(self.total_emissions * 0.08 + self.step_count * 0.35, 3),
                 "average_wait": round(sum(vehicle.wait_time for vehicle in self.vehicles) / len(self.vehicles), 3),
                 "last_step_wait": round(total_wait / len(self.vehicles), 3),
-                "active_vehicles": len([vehicle for vehicle in self.vehicles if not vehicle.stopped]),
-                "stopped_vehicles": len([vehicle for vehicle in self.vehicles if vehicle.stopped]),
-                "throughput": len([vehicle for vehicle in self.vehicles if not vehicle.stopped]) / len(self.vehicles),
+                "active_vehicles": active_vehicles,
+                "stopped_vehicles": stopped_vehicles,
+                "throughput": active_vehicles / len(self.vehicles),
             },
         }
 

@@ -16,6 +16,9 @@ def test_environment_reset_and_step():
     assert isinstance(reward, float)
     assert done is False
     assert state["step"] == 1
+    metrics = state["metrics"]
+    assert metrics["active_vehicles"] + metrics["stopped_vehicles"] == len(state["vehicles"])
+    assert metrics["throughput"] == metrics["active_vehicles"] / len(state["vehicles"])
 
 
 def test_environment_accepts_numpy_integer_actions():

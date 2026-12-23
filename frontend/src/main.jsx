@@ -274,6 +274,7 @@ function App() {
         <MetricCard label="Carbon emitted" value={state.metrics.total_co2.toFixed(1)} unit="kg CO₂" tone="orange" />
         <MetricCard label="Average wait" value={state.metrics.average_wait.toFixed(2)} unit="sec / vehicle" tone="teal" />
         <MetricCard label="Active vehicles" value={state.metrics.active_vehicles} unit="on the grid" tone="blue" />
+        <MetricCard label="Stopped vehicles" value={state.metrics.stopped_vehicles} unit="waiting at signals" tone="purple" />
         <MetricCard label="Agent reward" value={reward.toFixed(2)} unit="multi-objective" tone="purple" />
       </section>
 
