@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-23 20:50:47.336491 by Eclipse SUMO randomTrips.py v1_29_0+0000-ce0d1696109
+<configuration>
+    <net-file value="network.net.xml"/>
+    <additional-files value="vtypes.add.xml"/>
+    <output-trip-file value="trips_bus.trips.xml"/>
+    <route-file value="routes_bus.rou.xml"/>
+    <prefix value="bus"/>
+    <trip-attributes value="type=&quot;bus&quot;"/>
+    <fringe-factor value="10"/>
+    <seed value="43"/>
+    <end value="600.0"/>
+    <period value="25.0"/>
+</configuration>
+-->
+
+<!-- generated on 2026-12-23T20:50:47.252017+05:30 by Eclipse SUMO duarouter 1.29.0
+<duarouterConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/duarouterConfiguration.xsd">
+
+    <input>
+        <net-file value="network.net.xml"/>
+        <additional-files value="vtypes.add.xml"/>
+        <route-files value="trips_bus.trips.xml"/>
+    </input>
+
+    <output>
+        <output-file value="routes_bus.rou.xml"/>
+        <alternatives-output value="NUL"/>
+    </output>
+
+    <processing>
+        <routing-threads value="6"/>
+    </processing>
+
+    <report>
+        <aggregate-warnings value="0"/>
+        <ignore-errors value="true"/>
+        <no-step-log value="true"/>
+    </report>
+
+</duarouterConfiguration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    
+    <vehicle id="bus0" type="bus" depart="0.00">
+        <route edges="A1B1 B1B0 B0right0"/>
+    </vehicle>
+    <vehicle id="bus1" type="bus" depart="25.00">
+        <route edges="bottom0A0 A0A1 A1top0"/>
+    </vehicle>
+    <vehicle id="bus2" type="bus" depart="50.00">
+        <route edges="right1B1 B1right1"/>
+    </vehicle>
+    <vehicle id="bus3" type="bus" depart="75.00">
+        <route edges="left1A1 A1top0"/>
+    </vehicle>
+    <vehicle id="bus4" type="bus" depart="100.00">
+        <route edges="A0B0 B0B1 B1A1 A1top0"/>
+    </vehicle>
+    <vehicle id="bus5" type="bus" depart="125.00">
+        <route edges="left0A0 A0B0 B0B1 B1right1"/>
+    </vehicle>
+    <vehicle id="bus6" type="bus" depart="150.00">
+        <route edges="right0B0 B0B1 B1A1"/>
+    </vehicle>
+    <vehicle id="bus7" type="bus" depart="175.00">
+        <route edges="left1A1 A1A0 A0left0"/>
+    </vehicle>
+    <vehicle id="bus8" type="bus" depart="200.00">
+        <route edges="top0A1 A1B1 B1right1"/>
+    </vehicle>
+    <vehicle id="bus9" type="bus" depart="225.00">
+        <route edges="left0A0 A0bottom0"/>
+    </vehicle>
+    <vehicle id="bus10" type="bus" depart="250.00">
+        <route edges="left1A1 A1top0"/>
+    </vehicle>
+    <vehicle id="bus11" type="bus" depart="275.00">
+        <route edges="right1B1 B1B0 B0bottom1"/>
+    </vehicle>
+    <vehicle id="bus12" type="bus" depart="300.00">
+        <route edges="left1A1 A1B1 B1B0 B0bottom1"/>
+    </vehicle>
+    <vehicle id="bus13" type="bus" depart="325.00">
+        <route edges="left0A0 A0bottom0"/>
+    </vehicle>
+    <vehicle id="bus14" type="bus" depart="350.00">
+        <route edges="B0B1 B1top1"/>
+    </vehicle>
+    <vehicle id="bus15" type="bus" depart="375.00">
+        <route edges="top0A1 A1left1"/>
+    </vehicle>
+    <vehicle id="bus16" type="bus" depart="400.00">
+        <route edges="top1B1 B1B0 B0B1"/>
+    </vehicle>
+    <vehicle id="bus17" type="bus" depart="425.00">
+        <route edges="bottom0A0 A0A1 A1B1 B1right1"/>
+    </vehicle>
+    <vehicle id="bus18" type="bus" depart="450.00">
+        <route edges="right0B0 B0B1 B1top1"/>
+    </vehicle>
+    <vehicle id="bus19" type="bus" depart="475.00">
+        <route edges="right1B1 B1A1 A1A0 A0bottom0"/>
+    </vehicle>
+    <vehicle id="bus20" type="bus" depart="500.00">
+        <route edges="right0B0 B0B1 B1right1"/>
+    </vehicle>
+    <vehicle id="bus21" type="bus" depart="525.00">
+        <route edges="top1B1 B1A1 A1left1"/>
+    </vehicle>
+    <vehicle id="bus22" type="bus" depart="550.00">
+        <route edges="left1A1 A1B1 B1B0 B0right0"/>
+    </vehicle>
+    <vehicle id="bus23" type="bus" depart="575.00">
+        <route edges="bottom0A0 A0A1 A1B1 B1right1"/>
+    </vehicle>
+</routes>

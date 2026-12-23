@@ -1,0 +1,4 @@
+<additional>
+    <vType id="car" vClass="passenger" length="4.5" accel="2.6" decel="4.5" maxSpeed="13.89" color="0,128,255"/>
+    <vType id="bus" vClass="bus" length="12" accel="1.2" decel="4.0" maxSpeed="11.11" color="255,165,0"/>
+</additional>

@@ -1,0 +1,12 @@
+{
+  "vehicles_inserted": 260,
+  "by_type": {
+    "bus": 24,
+    "car": 236
+  },
+  "vehicles_arrived": 216,
+  "max_vehicles_at_once": 51,
+  "teleports": 0,
+  "longest_all_stopped_seconds": 0,
+  "avg_waiting_time_s": 4.09
+}

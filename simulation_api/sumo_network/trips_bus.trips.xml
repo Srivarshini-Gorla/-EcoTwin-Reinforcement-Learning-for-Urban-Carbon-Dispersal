@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-12-23 20:50:47.073996 by Eclipse SUMO randomTrips.py v1_29_0+0000-ce0d1696109
+<configuration>
+    <net-file value="network.net.xml"/>
+    <additional-files value="vtypes.add.xml"/>
+    <output-trip-file value="trips_bus.trips.xml"/>
+    <route-file value="routes_bus.rou.xml"/>
+    <prefix value="bus"/>
+    <trip-attributes value="type=&quot;bus&quot;"/>
+    <fringe-factor value="10"/>
+    <seed value="43"/>
+    <end value="600.0"/>
+    <period value="25.0"/>
+</configuration>
+-->
+
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    <trip id="bus0" depart="0.00" from="A1B1" to="B0right0" type="bus"/>
+    <trip id="bus1" depart="25.00" from="bottom0A0" to="A1top0" type="bus"/>
+    <trip id="bus2" depart="50.00" from="right1B1" to="B1right1" type="bus"/>
+    <trip id="bus3" depart="75.00" from="left1A1" to="A1top0" type="bus"/>
+    <trip id="bus4" depart="100.00" from="A0B0" to="A1top0" type="bus"/>
+    <trip id="bus5" depart="125.00" from="left0A0" to="B1right1" type="bus"/>
+    <trip id="bus6" depart="150.00" from="right0B0" to="B1A1" type="bus"/>
+    <trip id="bus7" depart="175.00" from="left1A1" to="A0left0" type="bus"/>
+    <trip id="bus8" depart="200.00" from="top0A1" to="B1right1" type="bus"/>
+    <trip id="bus9" depart="225.00" from="left0A0" to="A0bottom0" type="bus"/>
+    <trip id="bus10" depart="250.00" from="left1A1" to="A1top0" type="bus"/>
+    <trip id="bus11" depart="275.00" from="right1B1" to="B0bottom1" type="bus"/>
+    <trip id="bus12" depart="300.00" from="left1A1" to="B0bottom1" type="bus"/>
+    <trip id="bus13" depart="325.00" from="left0A0" to="A0bottom0" type="bus"/>
+    <trip id="bus14" depart="350.00" from="B0B1" to="B1top1" type="bus"/>
+    <trip id="bus15" depart="375.00" from="top0A1" to="A1left1" type="bus"/>
+    <trip id="bus16" depart="400.00" from="top1B1" to="B0B1" type="bus"/>
+    <trip id="bus17" depart="425.00" from="bottom0A0" to="B1right1" type="bus"/>
+    <trip id="bus18" depart="450.00" from="right0B0" to="B1top1" type="bus"/>
+    <trip id="bus19" depart="475.00" from="right1B1" to="A0bottom0" type="bus"/>
+    <trip id="bus20" depart="500.00" from="right0B0" to="B1right1" type="bus"/>
+    <trip id="bus21" depart="525.00" from="top1B1" to="A1left1" type="bus"/>
+    <trip id="bus22" depart="550.00" from="left1A1" to="B0right0" type="bus"/>
+    <trip id="bus23" depart="575.00" from="bottom0A0" to="B1right1" type="bus"/>
+</routes>

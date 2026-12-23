@@ -1,11 +1,15 @@
 <configuration>
     <input>
         <net-file value="network.net.xml"/>
-        <route-files value="routes.rou.xml"/>
+        <route-files value="routes_car.rou.xml,routes_bus.rou.xml"/>
+        <additional-files value="vtypes.add.xml"/>
     </input>
     <time>
         <begin value="0"/>
         <end value="600"/>
         <step-length value="1"/>
     </time>
+    <report>
+        <no-step-log value="true"/>
+    </report>
 </configuration>
