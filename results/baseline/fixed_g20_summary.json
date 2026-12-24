@@ -1,0 +1,12 @@
+{
+  "mode": "fixed_time",
+  "green_s": 20.0,
+  "yellow_s": 3.0,
+  "steps": 590,
+  "avg_waiting_time_s": 1.838,
+  "avg_queue_length": 6.832,
+  "total_co2_g": 54459.14,
+  "avg_travel_time_s": 75.53,
+  "vehicles_completed": 222,
+  "teleports": 0
+}
