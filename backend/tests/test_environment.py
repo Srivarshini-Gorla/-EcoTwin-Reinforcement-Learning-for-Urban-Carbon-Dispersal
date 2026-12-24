@@ -63,3 +63,14 @@ def test_simulation_reset_is_deterministic_and_validates_actions():
     assert first_step["vehicles"] == second_step["vehicles"]
     with pytest.raises(ValueError):
         first.step(first.action_space if hasattr(first, "action_space") else 36)
+
+
+def test_simulation_reports_a_balanced_vehicle_type_mix():
+    state = CitySimulation(seed=11).reset()
+
+    type_counts = {
+        vehicle_type: sum(vehicle["type"] == vehicle_type for vehicle in state["vehicles"])
+        for vehicle_type in ("car", "bus", "truck", "taxi")
+    }
+
+    assert type_counts == {"car": 6, "bus": 6, "truck": 6, "taxi": 6}

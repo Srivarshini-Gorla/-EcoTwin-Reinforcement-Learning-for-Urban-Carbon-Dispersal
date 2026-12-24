@@ -4,5 +4,5 @@ pydantic==2.12.5
 numpy==2.3.5
 pytest==8.3.5
 httpx==0.28.1
-# Pin the API, numerical, and HTTP-test dependencies so local, CI, and container
-# installations use a consistent, repeatable environment.
+# Exact runtime and test pins keep API behavior, numerical simulation results,
+# and automated HTTP checks consistent across developer machines and containers.

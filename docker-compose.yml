@@ -2,12 +2,16 @@ services:
   # EcoTwin's backend and frontend run together with host-accessible local ports.
   backend:
     build: ./backend
+    restart: unless-stopped
     ports:
       - "8000:8000"
     environment:
       CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
       STREAM_INTERVAL_SECONDS: "0.5"
       MAX_STREAM_STEP: "1000"
+      GEOCODER_URL: ${GEOCODER_URL:-}
+      ROUTER_URL: ${ROUTER_URL:-}
+      ROUTER_TRAFFIC_AWARE: ${ROUTER_TRAFFIC_AWARE:-false}
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
       interval: 10s
@@ -15,10 +19,13 @@ services:
       retries: 5
   frontend:
     build: ./frontend
+    restart: unless-stopped
     depends_on:
       backend:
         condition: service_healthy
     ports:
       - "5173:5173"
     environment:
-      - VITE_API_URL=http://localhost:8000
+      VITE_API_URL: http://localhost:8000
+      VITE_MAP_TILE_URL: ${VITE_MAP_TILE_URL:-}
+      VITE_MAP_ATTRIBUTION: ${VITE_MAP_ATTRIBUTION:-}

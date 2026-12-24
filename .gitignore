@@ -13,3 +13,11 @@ dist/
 .ruff_cache/
 coverage/
 npm-debug.log*
+# Ignore local editor, bundler, and environment output while keeping templates shareable.
+.env.*
+!.env.example
+*.log
+.DS_Store
+.idea/
+.vite/
+*.egg-info/

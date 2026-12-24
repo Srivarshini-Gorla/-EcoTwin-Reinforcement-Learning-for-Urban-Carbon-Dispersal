@@ -10,7 +10,11 @@ from .simulation import CitySimulation
 
 
 class EcoTwinEnv:
-    """Gym-compatible single-agent interface for the EcoTwin simulation."""
+    """Single-agent RL adapter for the deterministic EcoTwin city simulation.
+
+    Actions select a traffic-light phase; observations combine signal phases,
+    carbon-cell intensity, and normalized vehicle positions and stopped flags.
+    """
 
     WAIT_WEIGHT: Final = 8.0
     CARBON_WEIGHT: Final = 0.8

@@ -10,6 +10,7 @@ from typing import Final
 
 GRID_SIZE: Final = 3
 VEHICLE_COUNT: Final = 24
+VEHICLE_TYPES: Final = ("car", "bus", "truck", "taxi")
 WORLD_LIMIT: Final = 0.52
 MAX_STEP: Final = 1000
 PHASE_NAMES: Final = ("north-south", "north-south-yellow", "east-west", "east-west-yellow")
@@ -21,6 +22,7 @@ class Vehicle:
     x: float
     y: float
     direction: str
+    vehicle_type: str
     speed: float
     stopped: bool = False
     wait_time: float = 0.0
@@ -77,6 +79,7 @@ class CitySimulation:
                 x=self.random.uniform(-0.45, 0.45),
                 y=self.random.uniform(-0.45, 0.45),
                 direction=("N", "S", "E", "W")[index % 4],
+                vehicle_type=VEHICLE_TYPES[index % len(VEHICLE_TYPES)],
                 speed=self.random.uniform(0.018, 0.045),
             )
             for index in range(vehicle_count)
@@ -93,6 +96,7 @@ class CitySimulation:
             vehicle.x = self.random.uniform(-0.45, 0.45)
             vehicle.y = self.random.uniform(-0.45, 0.45)
             vehicle.direction = ("N", "S", "E", "W")[index % 4]
+            vehicle.vehicle_type = VEHICLE_TYPES[index % len(VEHICLE_TYPES)]
             vehicle.speed = self.random.uniform(0.018, 0.045)
             vehicle.stopped = False
             vehicle.wait_time = 0.0
@@ -210,6 +214,7 @@ class CitySimulation:
                     "x": round(vehicle.x, 4),
                     "y": round(vehicle.y, 4),
                     "direction": vehicle.direction,
+                    "type": vehicle.vehicle_type,
                     "speed": round(vehicle.speed, 4),
                     "stopped": vehicle.stopped,
                 }

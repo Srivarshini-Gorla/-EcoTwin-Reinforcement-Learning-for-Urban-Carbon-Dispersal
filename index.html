@@ -4,25 +4,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EcoTwin Simulation</title>
-    <!-- ...existing code... -->
+    <meta name="description" content="Inspect EcoTwin's synthetic urban traffic simulation and live fleet status.">
+    <meta name="theme-color" content="#07111f">
+    <title>EcoTwin Simulation Status</title>
 </head>
 
 <body>
-    <!-- ...existing code... -->
-    <div id="simulation-results">
-        <h2>Simulation Results</h2>
-        <button id="fetch-status">Fetch Simulation Status</button>
-        <div id="status-display"></div>
-    </div>
+    <main>
+        <header>
+            <p>ECOTWIN · URBAN MOBILITY</p>
+            <h1>Simulation status</h1>
+            <p>Check whether the traffic simulation is connected and view its current step.</p>
+        </header>
+        <section id="simulation-results" aria-labelledby="results-title">
+            <h2 id="results-title">Live service status</h2>
+            <button id="fetch-status" type="button">Refresh simulation status</button>
+            <p id="status-message" role="status" aria-live="polite">Status has not been requested yet.</p>
+            <pre id="status-display" aria-label="Simulation status details"></pre>
+        </section>
+        <p><a href="http://localhost:5173">Open the full EcoTwin dashboard</a></p>
+    </main>
     <script>
-        document.getElementById('fetch-status').addEventListener('click', async () => {
-            const response = await fetch('/api/simulation/status');
-            const data = await response.json();
-            document.getElementById('status-display').innerText = JSON.stringify(data);
+        const statusButton = document.getElementById('fetch-status');
+        const statusMessage = document.getElementById('status-message');
+        const statusDisplay = document.getElementById('status-display');
+
+        statusButton.addEventListener('click', async () => {
+            statusButton.disabled = true;
+            statusMessage.textContent = 'Connecting to the EcoTwin API...';
+            try {
+                const response = await fetch('http://localhost:8000/api/simulation/status');
+                if (!response.ok) {
+                    throw new Error(`Status request failed (${response.status})`);
+                }
+                const data = await response.json();
+                statusDisplay.textContent = JSON.stringify(data, null, 2);
+                statusMessage.textContent = `Simulation ${data.running ? 'running' : 'paused'} at step ${data.current_state.step}.`;
+            } catch (error) {
+                statusDisplay.textContent = '';
+                statusMessage.textContent = `${error.message}. Make sure the EcoTwin backend is running.`;
+            } finally {
+                statusButton.disabled = false;
+            }
         });
     </script>
-    <!-- ...existing code... -->
 </body>
 
 </html>

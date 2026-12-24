@@ -4,12 +4,24 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#07111f" />
-    <meta name="description" content="Monitor urban traffic, carbon emissions, and reinforcement-learning controls in real time." />
+    <meta name="description" content="Monitor simulated city traffic, vehicle types, carbon emissions, and reinforcement-learning controls in real time." />
     <!-- EcoTwin dashboard entry point for the Vite-powered React application. -->
     <title>EcoTwin City Control</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <main>
+        <h1>EcoTwin City Control</h1>
+        <p role="status" aria-live="polite">Loading EcoTwin traffic, fleet, and carbon insights...</p>
+      </main>
+    </div>
+    <noscript>
+      <main>
+        <h1>JavaScript is required</h1>
+        <p>Enable JavaScript to view simulated traffic, filter vehicle details, and control intersections.</p>
+        <p><a href="http://localhost:8000/docs">Open the EcoTwin API documentation</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

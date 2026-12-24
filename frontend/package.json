@@ -1,8 +1,14 @@
 {
   "name": "ecotwin-dashboard",
   "private": true,
-  "version": "1.0.0",
-  "description": "EcoTwin React dashboard for live urban carbon and traffic simulation.",
+  "version": "1.1.0",
+  "description": "EcoTwin dashboard for simulated city traffic, vehicle fleets, and carbon insights.",
+  "keywords": [
+    "ecotwin",
+    "urban-traffic",
+    "vehicle-dashboard",
+    "carbon-simulation"
+  ],
   "type": "module",
   "engines": {
     "node": ">=18.0.0",
@@ -15,9 +21,9 @@
   },
   "dependencies": {
     "@vitejs/plugin-react": "4.4.1",
-    "vite": "6.3.5",
+    "leaflet": "1.9.4",
     "react": "19.1.0",
-    "react-dom": "19.1.0"
-  },
-  "devDependencies": {}
+    "react-dom": "19.1.0",
+    "vite": "6.3.5"
+  }
 }
