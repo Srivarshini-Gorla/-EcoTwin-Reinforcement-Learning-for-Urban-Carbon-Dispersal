@@ -6,3 +6,4 @@ pytest==8.3.5
 httpx==0.28.1
 # Exact runtime and test pins keep API behavior, numerical simulation results,
 # and automated HTTP checks consistent across developer machines and containers.
+# Production containers should install this list without adding package-manager extras.

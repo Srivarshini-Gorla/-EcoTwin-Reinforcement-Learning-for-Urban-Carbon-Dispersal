@@ -1,5 +1,6 @@
 FROM python:3.11-slim
 # Install only the backend dependencies needed to serve EcoTwin over HTTP and WebSocket.
+# Container startup uses the pinned environment and exposes a single documented API port.
 
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

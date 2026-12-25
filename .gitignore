@@ -6,6 +6,11 @@ __pycache__/
 node_modules/
 dist/
 .vscode/
+
+# Repositories should not commit local editor worktrees or generated reports.
+coverage/
+htmlcov/
+*.coverage
 # EcoTwin ignores local environments, caches, secrets, and generated frontend artifacts.
 .coverage
 .coverage.*

@@ -1,6 +1,7 @@
 FROM node:20-alpine
 
 # Build and serve the React dashboard from a lightweight Node development image.
+# All source mounts and package installs remain local to this container's work directory.
 
 WORKDIR /app
 COPY --chown=node:node package*.json ./

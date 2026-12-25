@@ -9,6 +9,8 @@
 
 * { box-sizing: border-box; }
 
+/* Layout rules below are shared by desktop and compact dashboard breakpoints. */
+
 body {
   margin: 0;
   min-width: 320px;

@@ -57,6 +57,13 @@ npm run dev
 
 Open `http://localhost:5173`.
 
+## Development Notes
+
+The simulation state is deterministic for a given seed. API resets and RL
+steps should be issued serially by clients so that shared in-process state
+remains predictable. Docker Compose is the fastest way to run the complete
+dashboard with the same service ports used in the local development setup.
+
 Use the vehicle table filters to narrow the fleet by vehicle type or moving/stopped
 status. Counts in the fleet breakdown continue to describe the full simulated fleet.
 

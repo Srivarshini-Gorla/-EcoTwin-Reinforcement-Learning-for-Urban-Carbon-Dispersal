@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.1.0",
   "description": "EcoTwin dashboard for simulated city traffic, vehicle fleets, and carbon insights.",
+  "homepage": "https://github.com/Srivarshini-Gorla/-EcoTwin-Reinforcement-Learning-for-Urban-Carbon-Dispersal",
   "keywords": [
     "ecotwin",
     "urban-traffic",

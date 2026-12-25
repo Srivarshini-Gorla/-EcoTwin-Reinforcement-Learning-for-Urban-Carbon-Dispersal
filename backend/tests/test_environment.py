@@ -4,6 +4,7 @@ import numpy as np
 import pytest
 
 # Environment coverage: verify observations, rewards, actions, and episode boundaries.
+# These seeded checks detect changes that would break deterministic reinforcement-learning behavior.
 
 
 def test_environment_reset_and_step():

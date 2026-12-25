@@ -39,6 +39,7 @@ running = True
 lock = asyncio.Lock()
 STREAM_INTERVAL_SECONDS = float(os.getenv("STREAM_INTERVAL_SECONDS", "0.5"))
 MAX_STREAM_STEP = int(os.getenv("MAX_STREAM_STEP", "1000"))
+# Streaming bounds keep WebSocket traffic predictable under both local and Docker runs.
 GEOCODER_URL = os.getenv("GEOCODER_URL", "").strip().rstrip("/")
 ROUTER_URL = os.getenv("ROUTER_URL", "").strip().rstrip("/")
 ROUTER_TRAFFIC_AWARE = os.getenv("ROUTER_TRAFFIC_AWARE", "").strip().lower() in {

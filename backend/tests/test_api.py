@@ -7,6 +7,7 @@ from app.main import app, normalize_router_routes
 
 
 client = TestClient(app)
+# Keep each test independent by resetting the shared simulation before control assertions.
 
 
 def mock_mapping_service(monkeypatch, handler):

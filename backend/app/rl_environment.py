@@ -6,6 +6,8 @@ from typing import Final
 
 import numpy as np
 
+# Rewards balance throughput against wait time and modeled carbon intensity.
+
 from .simulation import CitySimulation
 
 

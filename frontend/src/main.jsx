@@ -16,6 +16,8 @@ const VEHICLE_TYPE_COLORS = {
   taxi: "#46c9b1",
 };
 
+// Map marker colors are centralised so vehicle legends and canvas markers stay aligned.
+
 async function fetchApiJson(url) {
   const response = await fetch(url);
   let payload;

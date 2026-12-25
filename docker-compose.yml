@@ -1,6 +1,7 @@
 services:
   # EcoTwin's backend and frontend run together with host-accessible local ports.
   backend:
+    # Keep the API container named so dashboard URLs remain easy to override.
     build: ./backend
     restart: unless-stopped
     ports:

@@ -7,6 +7,7 @@ import random
 from dataclasses import dataclass
 from typing import Final
 
+# Simulation snapshots remain JSON-serializable for both REST and WebSocket consumers.
 
 GRID_SIZE: Final = 3
 VEHICLE_COUNT: Final = 24
