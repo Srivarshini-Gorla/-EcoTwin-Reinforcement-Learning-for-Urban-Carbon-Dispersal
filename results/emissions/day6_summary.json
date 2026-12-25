@@ -1,0 +1,16 @@
+{
+  "total_co2_g": 57029.5,
+  "vehicles_seen": 260,
+  "by_type": {
+    "bus": {
+      "vehicles": 24,
+      "total_co2_g": 17144.93,
+      "avg_co2_g_per_vehicle": 714.37
+    },
+    "car": {
+      "vehicles": 236,
+      "total_co2_g": 39884.57,
+      "avg_co2_g_per_vehicle": 169.0
+    }
+  }
+}
