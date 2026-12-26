@@ -275,52 +275,52 @@
   },
   "last_metrics": {
     "A0": {
-      "halting": 11,
-      "vehicles": 13,
-      "waiting_time": 95.0,
-      "co2_mg_per_s": 20956.1,
+      "halting": 3,
+      "vehicles": 9,
+      "waiting_time": 21.0,
+      "co2_mg_per_s": 20411.98,
       "phase": 0
     },
     "A1": {
       "halting": 2,
       "vehicles": 7,
-      "waiting_time": 43.0,
-      "co2_mg_per_s": 9464.09,
+      "waiting_time": 39.0,
+      "co2_mg_per_s": 21172.51,
       "phase": 2
     },
     "B0": {
       "halting": 2,
-      "vehicles": 7,
-      "waiting_time": 25.0,
-      "co2_mg_per_s": 8650.44,
+      "vehicles": 6,
+      "waiting_time": 47.0,
+      "co2_mg_per_s": 12291.75,
       "phase": 2
     },
     "B1": {
       "halting": 3,
-      "vehicles": 9,
-      "waiting_time": 43.0,
-      "co2_mg_per_s": 13987.1,
+      "vehicles": 5,
+      "waiting_time": 39.0,
+      "co2_mg_per_s": 10662.8,
       "phase": 2
     },
     "bottom0": {
       "halting": 0,
-      "vehicles": 0,
+      "vehicles": 1,
       "waiting_time": 0.0,
-      "co2_mg_per_s": 0.0,
+      "co2_mg_per_s": 6763.3,
       "phase": 0
     },
     "bottom1": {
       "halting": 0,
-      "vehicles": 1,
+      "vehicles": 0,
       "waiting_time": 0.0,
-      "co2_mg_per_s": 3987.24,
+      "co2_mg_per_s": 0.0,
       "phase": 0
     },
     "left0": {
       "halting": 0,
-      "vehicles": 0,
+      "vehicles": 1,
       "waiting_time": 0.0,
-      "co2_mg_per_s": 0.0,
+      "co2_mg_per_s": 3720.01,
       "phase": 0
     },
     "left1": {
@@ -332,16 +332,16 @@
     },
     "right0": {
       "halting": 0,
-      "vehicles": 2,
+      "vehicles": 0,
       "waiting_time": 0.0,
-      "co2_mg_per_s": 7319.46,
+      "co2_mg_per_s": 0.0,
       "phase": 0
     },
     "right1": {
       "halting": 0,
-      "vehicles": 2,
+      "vehicles": 1,
       "waiting_time": 0.0,
-      "co2_mg_per_s": 2942.21,
+      "co2_mg_per_s": 6716.13,
       "phase": 0
     },
     "top0": {
@@ -353,7 +353,7 @@
     },
     "top1": {
       "halting": 0,
-      "vehicles": 1,
+      "vehicles": 0,
       "waiting_time": 0.0,
       "co2_mg_per_s": 0.0,
       "phase": 0
