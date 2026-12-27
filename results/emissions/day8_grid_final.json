@@ -1,0 +1,732 @@
+{
+  "note": "Emission-intensity estimate from SUMO vehicle emissions, not atmospheric dispersion.",
+  "cell_size_m": 50.0,
+  "decay_per_step": 0.98,
+  "cols": 12,
+  "rows": 12,
+  "origin_x": 0.0,
+  "origin_y": 0.0,
+  "coordinates": "SUMO metres (lat/lon conversion planned for Day 9)",
+  "cells": [
+    {
+      "col": 4,
+      "row": 7,
+      "x": 225.0,
+      "y": 375.0,
+      "cumulative_g": 2943.367,
+      "intensity_g": 536.08,
+      "level": 1.0
+    },
+    {
+      "col": 11,
+      "row": 4,
+      "x": 575.0,
+      "y": 225.0,
+      "cumulative_g": 581.898,
+      "intensity_g": 72.294,
+      "level": 0.135
+    },
+    {
+      "col": 5,
+      "row": 7,
+      "x": 275.0,
+      "y": 375.0,
+      "cumulative_g": 529.06,
+      "intensity_g": 59.194,
+      "level": 0.11
+    },
+    {
+      "col": 8,
+      "row": 0,
+      "x": 425.0,
+      "y": 25.0,
+      "cumulative_g": 584.316,
+      "intensity_g": 51.991,
+      "level": 0.097
+    },
+    {
+      "col": 10,
+      "row": 4,
+      "x": 525.0,
+      "y": 225.0,
+      "cumulative_g": 358.752,
+      "intensity_g": 41.656,
+      "level": 0.078
+    },
+    {
+      "col": 11,
+      "row": 8,
+      "x": 575.0,
+      "y": 425.0,
+      "cumulative_g": 452.193,
+      "intensity_g": 80.702,
+      "level": 0.151
+    },
+    {
+      "col": 8,
+      "row": 1,
+      "x": 425.0,
+      "y": 75.0,
+      "cumulative_g": 314.63,
+      "intensity_g": 26.725,
+      "level": 0.05
+    },
+    {
+      "col": 6,
+      "row": 7,
+      "x": 325.0,
+      "y": 375.0,
+      "cumulative_g": 414.783,
+      "intensity_g": 48.657,
+      "level": 0.091
+    },
+    {
+      "col": 9,
+      "row": 4,
+      "x": 475.0,
+      "y": 225.0,
+      "cumulative_g": 303.172,
+      "intensity_g": 33.281,
+      "level": 0.062
+    },
+    {
+      "col": 7,
+      "row": 11,
+      "x": 375.0,
+      "y": 575.0,
+      "cumulative_g": 583.786,
+      "intensity_g": 58.169,
+      "level": 0.109
+    },
+    {
+      "col": 10,
+      "row": 8,
+      "x": 525.0,
+      "y": 425.0,
+      "cumulative_g": 302.549,
+      "intensity_g": 32.448,
+      "level": 0.061
+    },
+    {
+      "col": 0,
+      "row": 3,
+      "x": 25.0,
+      "y": 175.0,
+      "cumulative_g": 731.924,
+      "intensity_g": 20.356,
+      "level": 0.038
+    },
+    {
+      "col": 8,
+      "row": 4,
+      "x": 425.0,
+      "y": 225.0,
+      "cumulative_g": 2348.939,
+      "intensity_g": 258.548,
+      "level": 0.482
+    },
+    {
+      "col": 8,
+      "row": 2,
+      "x": 425.0,
+      "y": 125.0,
+      "cumulative_g": 267.193,
+      "intensity_g": 26.03,
+      "level": 0.049
+    },
+    {
+      "col": 7,
+      "row": 10,
+      "x": 375.0,
+      "y": 525.0,
+      "cumulative_g": 401.816,
+      "intensity_g": 54.644,
+      "level": 0.102
+    },
+    {
+      "col": 7,
+      "row": 7,
+      "x": 375.0,
+      "y": 375.0,
+      "cumulative_g": 2254.161,
+      "intensity_g": 275.777,
+      "level": 0.514
+    },
+    {
+      "col": 9,
+      "row": 8,
+      "x": 475.0,
+      "y": 425.0,
+      "cumulative_g": 270.441,
+      "intensity_g": 29.819,
+      "level": 0.056
+    },
+    {
+      "col": 1,
+      "row": 3,
+      "x": 75.0,
+      "y": 175.0,
+      "cumulative_g": 414.602,
+      "intensity_g": 7.98,
+      "level": 0.015
+    },
+    {
+      "col": 8,
+      "row": 3,
+      "x": 425.0,
+      "y": 175.0,
+      "cumulative_g": 1773.224,
+      "intensity_g": 144.969,
+      "level": 0.27
+    },
+    {
+      "col": 3,
+      "row": 7,
+      "x": 175.0,
+      "y": 375.0,
+      "cumulative_g": 2275.219,
+      "intensity_g": 335.284,
+      "level": 0.625
+    },
+    {
+      "col": 7,
+      "row": 9,
+      "x": 375.0,
+      "y": 475.0,
+      "cumulative_g": 288.741,
+      "intensity_g": 33.171,
+      "level": 0.062
+    },
+    {
+      "col": 8,
+      "row": 8,
+      "x": 425.0,
+      "y": 425.0,
+      "cumulative_g": 1647.992,
+      "intensity_g": 241.984,
+      "level": 0.451
+    },
+    {
+      "col": 2,
+      "row": 3,
+      "x": 125.0,
+      "y": 175.0,
+      "cumulative_g": 292.715,
+      "intensity_g": 7.372,
+      "level": 0.014
+    },
+    {
+      "col": 3,
+      "row": 6,
+      "x": 175.0,
+      "y": 325.0,
+      "cumulative_g": 355.707,
+      "intensity_g": 41.899,
+      "level": 0.078
+    },
+    {
+      "col": 7,
+      "row": 3,
+      "x": 375.0,
+      "y": 175.0,
+      "cumulative_g": 2268.615,
+      "intensity_g": 256.083,
+      "level": 0.478
+    },
+    {
+      "col": 7,
+      "row": 8,
+      "x": 375.0,
+      "y": 425.0,
+      "cumulative_g": 2162.695,
+      "intensity_g": 230.381,
+      "level": 0.43
+    },
+    {
+      "col": 7,
+      "row": 4,
+      "x": 375.0,
+      "y": 225.0,
+      "cumulative_g": 2104.675,
+      "intensity_g": 129.972,
+      "level": 0.242
+    },
+    {
+      "col": 3,
+      "row": 3,
+      "x": 175.0,
+      "y": 175.0,
+      "cumulative_g": 1784.692,
+      "intensity_g": 144.393,
+      "level": 0.269
+    },
+    {
+      "col": 3,
+      "row": 5,
+      "x": 175.0,
+      "y": 275.0,
+      "cumulative_g": 306.338,
+      "intensity_g": 37.034,
+      "level": 0.069
+    },
+    {
+      "col": 3,
+      "row": 11,
+      "x": 175.0,
+      "y": 575.0,
+      "cumulative_g": 643.956,
+      "intensity_g": 33.931,
+      "level": 0.063
+    },
+    {
+      "col": 4,
+      "row": 0,
+      "x": 225.0,
+      "y": 25.0,
+      "cumulative_g": 553.337,
+      "intensity_g": 61.934,
+      "level": 0.116
+    },
+    {
+      "col": 6,
+      "row": 4,
+      "x": 325.0,
+      "y": 225.0,
+      "cumulative_g": 276.986,
+      "intensity_g": 11.964,
+      "level": 0.022
+    },
+    {
+      "col": 3,
+      "row": 4,
+      "x": 175.0,
+      "y": 225.0,
+      "cumulative_g": 1831.237,
+      "intensity_g": 142.617,
+      "level": 0.266
+    },
+    {
+      "col": 7,
+      "row": 6,
+      "x": 375.0,
+      "y": 325.0,
+      "cumulative_g": 597.047,
+      "intensity_g": 34.47,
+      "level": 0.064
+    },
+    {
+      "col": 3,
+      "row": 10,
+      "x": 175.0,
+      "y": 525.0,
+      "cumulative_g": 380.107,
+      "intensity_g": 19.247,
+      "level": 0.036
+    },
+    {
+      "col": 4,
+      "row": 1,
+      "x": 225.0,
+      "y": 75.0,
+      "cumulative_g": 439.638,
+      "intensity_g": 65.249,
+      "level": 0.122
+    },
+    {
+      "col": 5,
+      "row": 4,
+      "x": 275.0,
+      "y": 225.0,
+      "cumulative_g": 230.192,
+      "intensity_g": 9.92,
+      "level": 0.019
+    },
+    {
+      "col": 7,
+      "row": 5,
+      "x": 375.0,
+      "y": 275.0,
+      "cumulative_g": 422.026,
+      "intensity_g": 34.086,
+      "level": 0.064
+    },
+    {
+      "col": 3,
+      "row": 9,
+      "x": 175.0,
+      "y": 475.0,
+      "cumulative_g": 448.022,
+      "intensity_g": 22.157,
+      "level": 0.041
+    },
+    {
+      "col": 4,
+      "row": 2,
+      "x": 225.0,
+      "y": 125.0,
+      "cumulative_g": 301.512,
+      "intensity_g": 57.884,
+      "level": 0.108
+    },
+    {
+      "col": 4,
+      "row": 4,
+      "x": 225.0,
+      "y": 225.0,
+      "cumulative_g": 1907.028,
+      "intensity_g": 154.884,
+      "level": 0.289
+    },
+    {
+      "col": 2,
+      "row": 4,
+      "x": 125.0,
+      "y": 225.0,
+      "cumulative_g": 325.878,
+      "intensity_g": 20.733,
+      "level": 0.039
+    },
+    {
+      "col": 3,
+      "row": 8,
+      "x": 175.0,
+      "y": 425.0,
+      "cumulative_g": 2199.932,
+      "intensity_g": 195.062,
+      "level": 0.364
+    },
+    {
+      "col": 4,
+      "row": 3,
+      "x": 225.0,
+      "y": 175.0,
+      "cumulative_g": 1418.054,
+      "intensity_g": 88.16,
+      "level": 0.164
+    },
+    {
+      "col": 1,
+      "row": 4,
+      "x": 75.0,
+      "y": 225.0,
+      "cumulative_g": 239.678,
+      "intensity_g": 17.784,
+      "level": 0.033
+    },
+    {
+      "col": 0,
+      "row": 7,
+      "x": 25.0,
+      "y": 375.0,
+      "cumulative_g": 638.761,
+      "intensity_g": 114.29,
+      "level": 0.213
+    },
+    {
+      "col": 0,
+      "row": 4,
+      "x": 25.0,
+      "y": 225.0,
+      "cumulative_g": 265.863,
+      "intensity_g": 18.413,
+      "level": 0.034
+    },
+    {
+      "col": 7,
+      "row": 2,
+      "x": 375.0,
+      "y": 125.0,
+      "cumulative_g": 395.802,
+      "intensity_g": 27.096,
+      "level": 0.051
+    },
+    {
+      "col": 1,
+      "row": 7,
+      "x": 75.0,
+      "y": 375.0,
+      "cumulative_g": 502.787,
+      "intensity_g": 49.979,
+      "level": 0.093
+    },
+    {
+      "col": 4,
+      "row": 5,
+      "x": 225.0,
+      "y": 275.0,
+      "cumulative_g": 407.293,
+      "intensity_g": 30.454,
+      "level": 0.057
+    },
+    {
+      "col": 7,
+      "row": 1,
+      "x": 375.0,
+      "y": 75.0,
+      "cumulative_g": 311.223,
+      "intensity_g": 23.547,
+      "level": 0.044
+    },
+    {
+      "col": 2,
+      "row": 7,
+      "x": 125.0,
+      "y": 375.0,
+      "cumulative_g": 372.739,
+      "intensity_g": 44.737,
+      "level": 0.083
+    },
+    {
+      "col": 8,
+      "row": 7,
+      "x": 425.0,
+      "y": 375.0,
+      "cumulative_g": 2161.077,
+      "intensity_g": 293.198,
+      "level": 0.547
+    },
+    {
+      "col": 7,
+      "row": 0,
+      "x": 375.0,
+      "y": 25.0,
+      "cumulative_g": 323.409,
+      "intensity_g": 24.979,
+      "level": 0.047
+    },
+    {
+      "col": 4,
+      "row": 6,
+      "x": 225.0,
+      "y": 325.0,
+      "cumulative_g": 405.398,
+      "intensity_g": 47.71,
+      "level": 0.089
+    },
+    {
+      "col": 3,
+      "row": 2,
+      "x": 175.0,
+      "y": 125.0,
+      "cumulative_g": 431.45,
+      "intensity_g": 39.896,
+      "level": 0.074
+    },
+    {
+      "col": 3,
+      "row": 1,
+      "x": 175.0,
+      "y": 75.0,
+      "cumulative_g": 298.721,
+      "intensity_g": 40.115,
+      "level": 0.075
+    },
+    {
+      "col": 3,
+      "row": 0,
+      "x": 175.0,
+      "y": 25.0,
+      "cumulative_g": 286.75,
+      "intensity_g": 43.62,
+      "level": 0.081
+    },
+    {
+      "col": 5,
+      "row": 3,
+      "x": 275.0,
+      "y": 175.0,
+      "cumulative_g": 312.641,
+      "intensity_g": 15.303,
+      "level": 0.029
+    },
+    {
+      "col": 6,
+      "row": 3,
+      "x": 325.0,
+      "y": 175.0,
+      "cumulative_g": 356.317,
+      "intensity_g": 9.831,
+      "level": 0.018
+    },
+    {
+      "col": 6,
+      "row": 8,
+      "x": 325.0,
+      "y": 425.0,
+      "cumulative_g": 462.666,
+      "intensity_g": 80.816,
+      "level": 0.151
+    },
+    {
+      "col": 5,
+      "row": 8,
+      "x": 275.0,
+      "y": 425.0,
+      "cumulative_g": 319.855,
+      "intensity_g": 53.336,
+      "level": 0.099
+    },
+    {
+      "col": 4,
+      "row": 8,
+      "x": 225.0,
+      "y": 425.0,
+      "cumulative_g": 1705.004,
+      "intensity_g": 192.349,
+      "level": 0.359
+    },
+    {
+      "col": 9,
+      "row": 7,
+      "x": 475.0,
+      "y": 375.0,
+      "cumulative_g": 430.864,
+      "intensity_g": 62.444,
+      "level": 0.116
+    },
+    {
+      "col": 8,
+      "row": 9,
+      "x": 425.0,
+      "y": 475.0,
+      "cumulative_g": 319.125,
+      "intensity_g": 54.09,
+      "level": 0.101
+    },
+    {
+      "col": 10,
+      "row": 7,
+      "x": 525.0,
+      "y": 375.0,
+      "cumulative_g": 305.867,
+      "intensity_g": 54.145,
+      "level": 0.101
+    },
+    {
+      "col": 8,
+      "row": 10,
+      "x": 425.0,
+      "y": 525.0,
+      "cumulative_g": 266.247,
+      "intensity_g": 35.379,
+      "level": 0.066
+    },
+    {
+      "col": 11,
+      "row": 7,
+      "x": 575.0,
+      "y": 375.0,
+      "cumulative_g": 348.31,
+      "intensity_g": 46.251,
+      "level": 0.086
+    },
+    {
+      "col": 8,
+      "row": 11,
+      "x": 425.0,
+      "y": 575.0,
+      "cumulative_g": 270.399,
+      "intensity_g": 38.36,
+      "level": 0.072
+    },
+    {
+      "col": 8,
+      "row": 5,
+      "x": 425.0,
+      "y": 275.0,
+      "cumulative_g": 702.535,
+      "intensity_g": 81.278,
+      "level": 0.152
+    },
+    {
+      "col": 4,
+      "row": 9,
+      "x": 225.0,
+      "y": 475.0,
+      "cumulative_g": 389.479,
+      "intensity_g": 6.176,
+      "level": 0.012
+    },
+    {
+      "col": 8,
+      "row": 6,
+      "x": 425.0,
+      "y": 325.0,
+      "cumulative_g": 510.193,
+      "intensity_g": 52.461,
+      "level": 0.098
+    },
+    {
+      "col": 4,
+      "row": 10,
+      "x": 225.0,
+      "y": 525.0,
+      "cumulative_g": 292.87,
+      "intensity_g": 4.363,
+      "level": 0.008
+    },
+    {
+      "col": 4,
+      "row": 11,
+      "x": 225.0,
+      "y": 575.0,
+      "cumulative_g": 286.202,
+      "intensity_g": 4.224,
+      "level": 0.008
+    },
+    {
+      "col": 2,
+      "row": 8,
+      "x": 125.0,
+      "y": 425.0,
+      "cumulative_g": 268.491,
+      "intensity_g": 29.519,
+      "level": 0.055
+    },
+    {
+      "col": 1,
+      "row": 8,
+      "x": 75.0,
+      "y": 425.0,
+      "cumulative_g": 201.656,
+      "intensity_g": 19.422,
+      "level": 0.036
+    },
+    {
+      "col": 0,
+      "row": 8,
+      "x": 25.0,
+      "y": 425.0,
+      "cumulative_g": 198.438,
+      "intensity_g": 14.547,
+      "level": 0.027
+    },
+    {
+      "col": 9,
+      "row": 3,
+      "x": 475.0,
+      "y": 175.0,
+      "cumulative_g": 293.894,
+      "intensity_g": 20.693,
+      "level": 0.039
+    },
+    {
+      "col": 10,
+      "row": 3,
+      "x": 525.0,
+      "y": 175.0,
+      "cumulative_g": 212.588,
+      "intensity_g": 20.755,
+      "level": 0.039
+    },
+    {
+      "col": 11,
+      "row": 3,
+      "x": 575.0,
+      "y": 175.0,
+      "cumulative_g": 241.758,
+      "intensity_g": 20.209,
+      "level": 0.038
+    }
+  ]
+}

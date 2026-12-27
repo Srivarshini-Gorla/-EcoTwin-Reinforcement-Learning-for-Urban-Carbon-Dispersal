@@ -11,6 +11,7 @@ CHECKS = [
     ("Day 4 car/bus demand + gridlock check", "test_day4.py", []),
     ("Day 5 fixed-time baseline", "baseline_run.py", ["30"]),
     ("Day 6 CO2 collection", "test_day6.py", []),
+    ("Day 8 emission grid", "test_day8.py", []),
 ]
 
 if "SUMO_HOME" not in os.environ:
@@ -41,3 +42,4 @@ for label, ok, secs in results:
 failed = [r for r in results if not r[1]]
 print("\nAll checks passed." if not failed else f"\n{len(failed)} check(s) failed.")
 sys.exit(1 if failed else 0)
+
