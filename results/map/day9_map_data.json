@@ -1,0 +1,809 @@
+{
+  "note": "Mock location. Network coordinates were mapped to lat/lon around an anchor point.",
+  "geojson_coordinate_order": "[lon, lat]. Leaflet markers use [lat, lon].",
+  "anchor": {
+    "lat": 13.0827,
+    "lon": 80.2707
+  },
+  "center": {
+    "lat": 13.0827,
+    "lon": 80.2707
+  },
+  "bounds": {
+    "south": 13.0797356,
+    "west": 80.2676566,
+    "north": 13.0856644,
+    "east": 80.2737434
+  },
+  "network_size_m": {
+    "width": 600.0,
+    "height": 600.0
+  },
+  "roads": {
+    "type": "FeatureCollection",
+    "features": [
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "A0A1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2697778,
+              13.0818017
+            ],
+            [
+              80.2697925,
+              13.0818664
+            ],
+            [
+              80.2697925,
+              13.0835336
+            ],
+            [
+              80.2697778,
+              13.0835983
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "A0B0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2697778,
+              13.0818017
+            ],
+            [
+              80.2698442,
+              13.0817873
+            ],
+            [
+              80.2715558,
+              13.0817873
+            ],
+            [
+              80.2716222,
+              13.0818017
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "A0bottom0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2697778,
+              13.0818017
+            ],
+            [
+              80.269763,
+              13.081737
+            ],
+            [
+              80.269763,
+              13.0800051
+            ],
+            [
+              80.2697778,
+              13.0800051
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "A0left0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2697778,
+              13.0818017
+            ],
+            [
+              80.2697113,
+              13.0818161
+            ],
+            [
+              80.2679333,
+              13.0818161
+            ],
+            [
+              80.2679333,
+              13.0818017
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "A1A0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2697778,
+              13.0835983
+            ],
+            [
+              80.269763,
+              13.0835336
+            ],
+            [
+              80.269763,
+              13.0818664
+            ],
+            [
+              80.2697778,
+              13.0818017
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "A1B1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2697778,
+              13.0835983
+            ],
+            [
+              80.2698442,
+              13.0835839
+            ],
+            [
+              80.2715558,
+              13.0835839
+            ],
+            [
+              80.2716222,
+              13.0835983
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "A1left1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2697778,
+              13.0835983
+            ],
+            [
+              80.2697113,
+              13.0836127
+            ],
+            [
+              80.2679333,
+              13.0836127
+            ],
+            [
+              80.2679333,
+              13.0835983
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "A1top0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2697778,
+              13.0835983
+            ],
+            [
+              80.2697925,
+              13.083663
+            ],
+            [
+              80.2697925,
+              13.0853949
+            ],
+            [
+              80.2697778,
+              13.0853949
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "B0A0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2716222,
+              13.0818017
+            ],
+            [
+              80.2715558,
+              13.0818161
+            ],
+            [
+              80.2698442,
+              13.0818161
+            ],
+            [
+              80.2697778,
+              13.0818017
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "B0B1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2716222,
+              13.0818017
+            ],
+            [
+              80.271637,
+              13.0818664
+            ],
+            [
+              80.271637,
+              13.0835336
+            ],
+            [
+              80.2716222,
+              13.0835983
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "B0bottom1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2716222,
+              13.0818017
+            ],
+            [
+              80.2716075,
+              13.081737
+            ],
+            [
+              80.2716075,
+              13.0800051
+            ],
+            [
+              80.2716222,
+              13.0800051
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "B0right0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2716222,
+              13.0818017
+            ],
+            [
+              80.2716887,
+              13.0817873
+            ],
+            [
+              80.2734667,
+              13.0817873
+            ],
+            [
+              80.2734667,
+              13.0818017
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "B1A1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2716222,
+              13.0835983
+            ],
+            [
+              80.2715558,
+              13.0836127
+            ],
+            [
+              80.2698442,
+              13.0836127
+            ],
+            [
+              80.2697778,
+              13.0835983
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "B1B0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2716222,
+              13.0835983
+            ],
+            [
+              80.2716075,
+              13.0835336
+            ],
+            [
+              80.2716075,
+              13.0818664
+            ],
+            [
+              80.2716222,
+              13.0818017
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "B1right1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2716222,
+              13.0835983
+            ],
+            [
+              80.2716887,
+              13.0835839
+            ],
+            [
+              80.2734667,
+              13.0835839
+            ],
+            [
+              80.2734667,
+              13.0835983
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "B1top1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2716222,
+              13.0835983
+            ],
+            [
+              80.271637,
+              13.083663
+            ],
+            [
+              80.271637,
+              13.0853949
+            ],
+            [
+              80.2716222,
+              13.0853949
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "bottom0A0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2697778,
+              13.0800051
+            ],
+            [
+              80.2697925,
+              13.0800051
+            ],
+            [
+              80.2697925,
+              13.081737
+            ],
+            [
+              80.2697778,
+              13.0818017
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "bottom1B0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2716222,
+              13.0800051
+            ],
+            [
+              80.271637,
+              13.0800051
+            ],
+            [
+              80.271637,
+              13.081737
+            ],
+            [
+              80.2716222,
+              13.0818017
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "left0A0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2679333,
+              13.0818017
+            ],
+            [
+              80.2679333,
+              13.0817873
+            ],
+            [
+              80.2697113,
+              13.0817873
+            ],
+            [
+              80.2697778,
+              13.0818017
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "left1A1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2679333,
+              13.0835983
+            ],
+            [
+              80.2679333,
+              13.0835839
+            ],
+            [
+              80.2697113,
+              13.0835839
+            ],
+            [
+              80.2697778,
+              13.0835983
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "right0B0",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2734667,
+              13.0818017
+            ],
+            [
+              80.2734667,
+              13.0818161
+            ],
+            [
+              80.2716887,
+              13.0818161
+            ],
+            [
+              80.2716222,
+              13.0818017
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "right1B1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2734667,
+              13.0835983
+            ],
+            [
+              80.2734667,
+              13.0836127
+            ],
+            [
+              80.2716887,
+              13.0836127
+            ],
+            [
+              80.2716222,
+              13.0835983
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "top0A1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2697778,
+              13.0853949
+            ],
+            [
+              80.269763,
+              13.0853949
+            ],
+            [
+              80.269763,
+              13.083663
+            ],
+            [
+              80.2697778,
+              13.0835983
+            ]
+          ]
+        }
+      },
+      {
+        "type": "Feature",
+        "properties": {
+          "edge_id": "top1B1",
+          "lanes": 1,
+          "speed_limit_mps": 13.89
+        },
+        "geometry": {
+          "type": "LineString",
+          "coordinates": [
+            [
+              80.2716222,
+              13.0853949
+            ],
+            [
+              80.2716075,
+              13.0853949
+            ],
+            [
+              80.2716075,
+              13.083663
+            ],
+            [
+              80.2716222,
+              13.0835983
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "intersections": [
+    {
+      "id": "A0",
+      "x": 200.0,
+      "y": 200.0,
+      "lat": 13.0818017,
+      "lon": 80.2697778
+    },
+    {
+      "id": "A1",
+      "x": 200.0,
+      "y": 400.0,
+      "lat": 13.0835983,
+      "lon": 80.2697778
+    },
+    {
+      "id": "B0",
+      "x": 400.0,
+      "y": 200.0,
+      "lat": 13.0818017,
+      "lon": 80.2716222
+    },
+    {
+      "id": "bottom0",
+      "x": 200.0,
+      "y": 0.0,
+      "lat": 13.0800051,
+      "lon": 80.2697778
+    },
+    {
+      "id": "left0",
+      "x": 0.0,
+      "y": 200.0,
+      "lat": 13.0818017,
+      "lon": 80.2679333
+    },
+    {
+      "id": "B1",
+      "x": 400.0,
+      "y": 400.0,
+      "lat": 13.0835983,
+      "lon": 80.2716222
+    },
+    {
+      "id": "left1",
+      "x": 0.0,
+      "y": 400.0,
+      "lat": 13.0835983,
+      "lon": 80.2679333
+    },
+    {
+      "id": "top0",
+      "x": 200.0,
+      "y": 600.0,
+      "lat": 13.0853949,
+      "lon": 80.2697778
+    },
+    {
+      "id": "bottom1",
+      "x": 400.0,
+      "y": 0.0,
+      "lat": 13.0800051,
+      "lon": 80.2716222
+    },
+    {
+      "id": "right0",
+      "x": 600.0,
+      "y": 200.0,
+      "lat": 13.0818017,
+      "lon": 80.2734667
+    },
+    {
+      "id": "right1",
+      "x": 600.0,
+      "y": 400.0,
+      "lat": 13.0835983,
+      "lon": 80.2734667
+    },
+    {
+      "id": "top1",
+      "x": 400.0,
+      "y": 600.0,
+      "lat": 13.0853949,
+      "lon": 80.2716222
+    }
+  ]
+}
