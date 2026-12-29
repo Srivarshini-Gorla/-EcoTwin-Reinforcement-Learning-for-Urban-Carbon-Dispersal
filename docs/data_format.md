@@ -56,3 +56,23 @@ by vehicle type (car, bus).
 Fixed-time and RL runs must use the same network, the same route files and the
 same number of steps (590). Re-run the baseline whenever the network or
 demand changes.
+
+## Simulation manager (simulation_manager.py)
+get_manager() returns the one SimulationManager. Methods: start(mode, steps_per_second,
+max_steps, gui), stop(), pause(), resume(), reset(), status(), get_snapshot().
+Only one simulation can run at a time; a second start() raises SimulationError.
+Modes: "fixed" (works now), "rl" (not available until Week 3).
+States: idle, running, paused, finished, stopped, error.
+
+status(): state, mode, step, max_steps, sim_time, steps_per_second, error
+
+get_snapshot() (cached after every step, never calls SUMO):
+- state, mode, step, time
+- vehicles: id, x, y, lat, lon, speed, waiting_time, co2 (mg/s)
+- signals: traffic light id -> {state, phase}
+- intersections: id -> {halting, vehicles, waiting_time, co2_mg_per_s, phase}
+- intersection_pollution: id -> {co2_now_mg_per_s, cumulative_g}
+- metrics: vehicle_count, average_speed, average_wait_time, total_queue,
+  co2_now_mg_per_s, co2_total_g
+- heatmap: list of {lat, lon, level 0..1, intensity_g, cumulative_g}
+  (emission-intensity estimate, refreshed every 5 steps)
