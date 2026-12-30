@@ -208,6 +208,30 @@ def test_control_rejects_unknown_intersection():
     assert response.json()["detail"] == "intersection not found"
 
 
+def test_control_all_intersections():
+    response = client.post("/api/simulation/control/all", params={"phase": 2})
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["changed"] is True
+    assert payload["phase"] == 2
+    assert payload["intersection_count"] == 9
+    assert all(
+        intersection["phase"] == 2
+        for intersection in payload["simulation"]["intersections"]
+    )
+
+
+def test_simulation_summary_reports_fleet_and_carbon():
+    response = client.get("/api/simulation/summary")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["fleet"]["total"] == 24
+    assert sum(payload["fleet"]["by_type"].values()) == 24
+    assert payload["carbon"]["highest_intensity"] >= 0
+
+
 def test_pause_resume_and_status():
     client.post("/api/simulation/reset")
     paused = client.post("/api/simulation/pause")

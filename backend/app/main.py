@@ -16,8 +16,8 @@ from .simulation import VEHICLE_TYPES
 
 app = FastAPI(
     title="EcoTwin API",
-    version="1.1.0",
-    description="Real-time urban traffic, carbon, and reinforcement-learning control API",
+    version="1.3.0",
+    description="Real-time urban traffic, carbon, fleet, and reinforcement-learning control API",
 )
 app.add_middleware(
     CORSMiddleware,
@@ -166,6 +166,43 @@ async def get_simulation_config():
     }
 
 
+@app.get("/api/simulation/summary")
+async def get_simulation_summary():
+    """Provide a compact dashboard summary for fleet and carbon monitoring."""
+    async with lock:
+        snapshot = attach_running_state(environment.simulation.snapshot(), running)
+
+    vehicles = snapshot["vehicles"]
+    vehicle_counts: dict[str, int] = {}
+    for vehicle in vehicles:
+        vehicle_type = str(vehicle["type"])
+        vehicle_counts[vehicle_type] = vehicle_counts.get(vehicle_type, 0) + 1
+
+    carbon_cells = snapshot["carbon_cells"]
+    highest_carbon = max(
+        (cell["intensity"] for cell in carbon_cells),
+        default=0.0,
+    )
+    return {
+        "step": snapshot["step"],
+        "done": snapshot["done"],
+        "running": snapshot["running"],
+        "metrics": snapshot["metrics"],
+        "fleet": {
+            "total": len(vehicles),
+            "moving": snapshot["metrics"]["active_vehicles"],
+            "stopped": snapshot["metrics"]["stopped_vehicles"],
+            "by_type": dict(sorted(vehicle_counts.items())),
+        },
+        "carbon": {
+            "highest_intensity": round(highest_carbon, 4),
+            "hotspot_count": sum(
+                1 for cell in carbon_cells if cell["intensity"] >= 0.6
+            ),
+        },
+    }
+
+
 @app.get("/api/routing/config")
 async def get_routing_config():
     """Report which private map services are configured without exposing their URLs."""
@@ -290,6 +327,22 @@ async def set_control(intersection_id: str, phase: int):
             raise HTTPException(status_code=404, detail="intersection not found")
     state["running"] = running
     return {"changed": changed, "simulation": state}
+
+
+@app.post("/api/simulation/control/all")
+async def set_all_controls(phase: int):
+    """Set the same phase on every traffic light in the city."""
+    if phase < 0 or phase > 3:
+        raise HTTPException(status_code=422, detail="phase must be between 0 and 3")
+    async with lock:
+        environment.simulation.set_all_phases(phase)
+        state = attach_running_state(environment.simulation.snapshot(), running)
+    return {
+        "changed": True,
+        "intersection_count": len(environment.simulation.intersections),
+        "phase": phase,
+        "simulation": state,
+    }
 
 
 @app.post("/api/simulation/pause")
