@@ -1,0 +1,9 @@
+__pycache__/
+.pytest_cache/
+.venv/
+venv/
+# generated traffic demand (rebuilt on first use)
+data/
+# every training run; only the selected model in checkpoints/best is kept
+checkpoints/*
+!checkpoints/best/
