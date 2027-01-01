@@ -3,6 +3,36 @@
 A PPO agent that controls the traffic lights of the SUMO city to reduce waiting,
 congestion and CO2.
 
+## Results
+
+Average over 15 unseen traffic scenarios (low, medium and high demand, 590 s each):
+
+| Controller | Waiting (s) | Queue | CO2 (kg) | Travel time (s) | Reward |
+|---|---|---|---|---|---|
+| Fixed 30 s (project baseline) | 3.22 | 15.2 | 70.0 | 89.4 | -121.6 |
+| Fixed 20 s | 2.09 | 12.9 | 68.9 | 86.4 | -102.5 |
+| Fixed 10 s | 0.82 | 7.8 | 64.2 | 77.5 | -71.6 |
+| Fixed 5 s | **0.42** | **5.9** | 63.6 | 75.3 | **-61.3** |
+| Longest queue rule | 0.68 | 6.8 | 63.5 | 75.9 | -66.8 |
+| PPO agent | 0.57 | 6.1 | **62.5** | **74.2** | -63.0 |
+
+![Controller comparison](../results/rl/comparison.png)
+
+Against the 30 s baseline, PPO cuts waiting by 82%, queues by 60%, CO2 by 11% and travel
+time by 17%. **Most of that gain comes from switching quickly, not from reacting to traffic.**
+When it is free to switch, the agent does so about 90% of the time, and a fixed 5 s cycle
+performs about as well: PPO is 1.7% better on CO2 and 1.4% better on travel time, but has
+34% more waiting and a slightly lower reward. On the official demand, fixed 5 s is better on
+every metric.
+
+The likely reasons are the 5 s minimum green, which is shorter than real roads use, and a small
+network whose traffic is evenly spread, so there is little for a reactive controller to exploit.
+Next step: retrain with a realistic minimum green and uneven, changing demand.
+
+Three configurations were compared on validation traffic (mean ratio to fixed 30 s, lower is
+better): `base` 0.584 (selected), `co2_focus` 0.587, `low_lr` 0.595. These differences are
+small and come from one training seed each.
+
 ## How it works
 
 Every 5 simulated seconds the agent observes all four intersections and picks one
