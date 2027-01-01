@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 
 INK, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 BLUE, ORANGE, AQUA, GRAY = "#257de0", "#f47230", "#00b894", "#a6a6a6"
-LABELS = {"fixed_20s": "Fixed 20 s", "fixed_30s": "Fixed 30 s", "fixed_40s": "Fixed 40 s",
+LABELS = {"fixed_5s": "Fixed 5 s", "fixed_10s": "Fixed 10 s", "fixed_20s": "Fixed 20 s", "fixed_30s": "Fixed 30 s", "fixed_40s": "Fixed 40 s",
           "longest_queue": "Longest queue", "ppo": "PPO agent"}
 
 
@@ -31,7 +31,7 @@ def plot_comparison(results, path):
               ("avg_queue_length", "Average queue (vehicles)", 1, "{:.1f}"),
               ("total_co2_g", "Total CO2 (kg)", 1000, "{:.1f}"),
               ("avg_travel_time_s", "Average travel time (s)", 1, "{:.1f}")]
-    fig, axes = plt.subplots(2, 2, figsize=(10, 5.6), layout="constrained")
+    fig, axes = plt.subplots(2, 2, figsize=(10, 7), layout="constrained")
     names = list(results)[::-1]
     for ax, (key, title, divisor, form) in zip(axes.flat, panels):
         values = [results[name][key] / divisor for name in names]

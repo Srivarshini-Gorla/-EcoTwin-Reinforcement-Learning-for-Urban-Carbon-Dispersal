@@ -19,7 +19,8 @@ from reward_function import TrafficState
 from rl_environment import EcoTwinEnv, run_episode
 
 LOWER_IS_BETTER = ("avg_waiting_time_s", "avg_queue_length", "total_co2_g", "avg_travel_time_s")
-FIXED_GREENS = (20, 30, 40)
+# Short cycles matter: on this small, evenly loaded network they are the hardest to beat
+FIXED_GREENS = (5, 10, 20, 30, 40)
 
 
 def longest_queue(observation):

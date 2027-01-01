@@ -1,0 +1,377 @@
+{
+  "official": {
+    "fixed_5s": {
+      "avg_waiting_time_s": 0.316,
+      "avg_queue_length": 2.463,
+      "total_co2_g": 48638.26,
+      "avg_travel_time_s": 63.23,
+      "vehicles_completed": 230.0,
+      "vehicles_unfinished": 30.0,
+      "teleports": 0.0,
+      "cumulative_reward": -41.401
+    },
+    "fixed_10s": {
+      "avg_waiting_time_s": 0.703,
+      "avg_queue_length": 4.085,
+      "total_co2_g": 51404.75,
+      "avg_travel_time_s": 68.12,
+      "vehicles_completed": 229.0,
+      "vehicles_unfinished": 31.0,
+      "teleports": 0.0,
+      "cumulative_reward": -51.685
+    },
+    "fixed_20s": {
+      "avg_waiting_time_s": 1.838,
+      "avg_queue_length": 6.832,
+      "total_co2_g": 54459.14,
+      "avg_travel_time_s": 75.53,
+      "vehicles_completed": 222.0,
+      "vehicles_unfinished": 38.0,
+      "teleports": 0.0,
+      "cumulative_reward": -74.066
+    },
+    "fixed_30s": {
+      "avg_waiting_time_s": 2.702,
+      "avg_queue_length": 7.886,
+      "total_co2_g": 55045.36,
+      "avg_travel_time_s": 77.62,
+      "vehicles_completed": 228.0,
+      "vehicles_unfinished": 32.0,
+      "teleports": 0.0,
+      "cumulative_reward": -87.286
+    },
+    "fixed_40s": {
+      "avg_waiting_time_s": 4.335,
+      "avg_queue_length": 10.786,
+      "total_co2_g": 58448.42,
+      "avg_travel_time_s": 85.18,
+      "vehicles_completed": 220.0,
+      "vehicles_unfinished": 40.0,
+      "teleports": 0.0,
+      "cumulative_reward": -114.268
+    },
+    "longest_queue": {
+      "avg_waiting_time_s": 0.56,
+      "avg_queue_length": 3.237,
+      "total_co2_g": 51040.44,
+      "avg_travel_time_s": 65.99,
+      "vehicles_completed": 231.0,
+      "vehicles_unfinished": 29.0,
+      "teleports": 0.0,
+      "cumulative_reward": -47.527
+    },
+    "ppo": {
+      "avg_waiting_time_s": 0.488,
+      "avg_queue_length": 3.485,
+      "total_co2_g": 50768.87,
+      "avg_travel_time_s": 67.83,
+      "vehicles_completed": 228.0,
+      "vehicles_unfinished": 32.0,
+      "teleports": 0.0,
+      "cumulative_reward": -47.269
+    }
+  },
+  "low": {
+    "fixed_5s": {
+      "avg_waiting_time_s": 0.267,
+      "avg_queue_length": 1.276,
+      "total_co2_g": 30382.47,
+      "avg_travel_time_s": 61.496,
+      "vehicles_completed": 144.6,
+      "vehicles_unfinished": 18.4,
+      "teleports": 0.0,
+      "cumulative_reward": -26.124
+    },
+    "fixed_10s": {
+      "avg_waiting_time_s": 0.525,
+      "avg_queue_length": 1.901,
+      "total_co2_g": 30677.728,
+      "avg_travel_time_s": 63.652,
+      "vehicles_completed": 143.2,
+      "vehicles_unfinished": 19.8,
+      "teleports": 0.0,
+      "cumulative_reward": -31.251
+    },
+    "fixed_20s": {
+      "avg_waiting_time_s": 1.513,
+      "avg_queue_length": 3.236,
+      "total_co2_g": 32082.804,
+      "avg_travel_time_s": 69.314,
+      "vehicles_completed": 142.2,
+      "vehicles_unfinished": 20.8,
+      "teleports": 0.0,
+      "cumulative_reward": -47.433
+    },
+    "fixed_30s": {
+      "avg_waiting_time_s": 2.321,
+      "avg_queue_length": 4.072,
+      "total_co2_g": 32783.784,
+      "avg_travel_time_s": 72.536,
+      "vehicles_completed": 143.4,
+      "vehicles_unfinished": 19.6,
+      "teleports": 0.0,
+      "cumulative_reward": -59.236
+    },
+    "fixed_40s": {
+      "avg_waiting_time_s": 3.649,
+      "avg_queue_length": 5.439,
+      "total_co2_g": 34471.5,
+      "avg_travel_time_s": 78.572,
+      "vehicles_completed": 141.8,
+      "vehicles_unfinished": 21.2,
+      "teleports": 0.0,
+      "cumulative_reward": -77.722
+    },
+    "longest_queue": {
+      "avg_waiting_time_s": 0.38,
+      "avg_queue_length": 1.579,
+      "total_co2_g": 30412.342,
+      "avg_travel_time_s": 62.722,
+      "vehicles_completed": 144.8,
+      "vehicles_unfinished": 18.2,
+      "teleports": 0.0,
+      "cumulative_reward": -28.34
+    },
+    "ppo": {
+      "avg_waiting_time_s": 0.375,
+      "avg_queue_length": 1.561,
+      "total_co2_g": 30873.106,
+      "avg_travel_time_s": 62.978,
+      "vehicles_completed": 144.6,
+      "vehicles_unfinished": 18.4,
+      "teleports": 0.0,
+      "cumulative_reward": -28.514
+    }
+  },
+  "medium": {
+    "fixed_5s": {
+      "avg_waiting_time_s": 0.345,
+      "avg_queue_length": 2.738,
+      "total_co2_g": 51189.074,
+      "avg_travel_time_s": 66.274,
+      "vehicles_completed": 231.4,
+      "vehicles_unfinished": 28.6,
+      "teleports": 0.0,
+      "cumulative_reward": -43.774
+    },
+    "fixed_10s": {
+      "avg_waiting_time_s": 0.691,
+      "avg_queue_length": 4.12,
+      "total_co2_g": 53186.98,
+      "avg_travel_time_s": 70.012,
+      "vehicles_completed": 228.2,
+      "vehicles_unfinished": 31.8,
+      "teleports": 0.0,
+      "cumulative_reward": -52.799
+    },
+    "fixed_20s": {
+      "avg_waiting_time_s": 1.763,
+      "avg_queue_length": 6.608,
+      "total_co2_g": 55180.432,
+      "avg_travel_time_s": 76.31,
+      "vehicles_completed": 225.6,
+      "vehicles_unfinished": 34.4,
+      "teleports": 0.0,
+      "cumulative_reward": -73.547
+    },
+    "fixed_30s": {
+      "avg_waiting_time_s": 2.787,
+      "avg_queue_length": 8.4,
+      "total_co2_g": 56337.562,
+      "avg_travel_time_s": 80.178,
+      "vehicles_completed": 222.8,
+      "vehicles_unfinished": 37.2,
+      "teleports": 0.0,
+      "cumulative_reward": -90.508
+    },
+    "fixed_40s": {
+      "avg_waiting_time_s": 3.79,
+      "avg_queue_length": 9.997,
+      "total_co2_g": 58935.534,
+      "avg_travel_time_s": 85.13,
+      "vehicles_completed": 219.8,
+      "vehicles_unfinished": 40.2,
+      "teleports": 0.0,
+      "cumulative_reward": -107.32
+    },
+    "longest_queue": {
+      "avg_waiting_time_s": 0.57,
+      "avg_queue_length": 3.499,
+      "total_co2_g": 52090.46,
+      "avg_travel_time_s": 68.09,
+      "vehicles_completed": 229.6,
+      "vehicles_unfinished": 30.4,
+      "teleports": 0.0,
+      "cumulative_reward": -49.027
+    },
+    "ppo": {
+      "avg_waiting_time_s": 0.482,
+      "avg_queue_length": 3.373,
+      "total_co2_g": 51946.408,
+      "avg_travel_time_s": 68.258,
+      "vehicles_completed": 229.8,
+      "vehicles_unfinished": 30.2,
+      "teleports": 0.0,
+      "cumulative_reward": -47.799
+    }
+  },
+  "high": {
+    "fixed_5s": {
+      "avg_waiting_time_s": 0.658,
+      "avg_queue_length": 13.644,
+      "total_co2_g": 109089.526,
+      "avg_travel_time_s": 98.156,
+      "vehicles_completed": 341.0,
+      "vehicles_unfinished": 92.0,
+      "teleports": 0.0,
+      "cumulative_reward": -113.852
+    },
+    "fixed_10s": {
+      "avg_waiting_time_s": 1.249,
+      "avg_queue_length": 17.454,
+      "total_co2_g": 108823.348,
+      "avg_travel_time_s": 98.826,
+      "vehicles_completed": 343.4,
+      "vehicles_unfinished": 89.6,
+      "teleports": 0.0,
+      "cumulative_reward": -130.671
+    },
+    "fixed_20s": {
+      "avg_waiting_time_s": 2.997,
+      "avg_queue_length": 28.878,
+      "total_co2_g": 119417.026,
+      "avg_travel_time_s": 113.57,
+      "vehicles_completed": 323.0,
+      "vehicles_unfinished": 110.0,
+      "teleports": 0.0,
+      "cumulative_reward": -186.398
+    },
+    "fixed_30s": {
+      "avg_waiting_time_s": 4.565,
+      "avg_queue_length": 33.122,
+      "total_co2_g": 120881.38,
+      "avg_travel_time_s": 115.336,
+      "vehicles_completed": 312.8,
+      "vehicles_unfinished": 120.2,
+      "teleports": 0.0,
+      "cumulative_reward": -215.102
+    },
+    "fixed_40s": {
+      "avg_waiting_time_s": 5.934,
+      "avg_queue_length": 36.067,
+      "total_co2_g": 122976.5,
+      "avg_travel_time_s": 118.604,
+      "vehicles_completed": 310.6,
+      "vehicles_unfinished": 122.4,
+      "teleports": 0.0,
+      "cumulative_reward": -239.165
+    },
+    "longest_queue": {
+      "avg_waiting_time_s": 1.077,
+      "avg_queue_length": 15.463,
+      "total_co2_g": 108039.254,
+      "avg_travel_time_s": 96.91,
+      "vehicles_completed": 348.8,
+      "vehicles_unfinished": 84.2,
+      "teleports": 0.0,
+      "cumulative_reward": -122.909
+    },
+    "ppo": {
+      "avg_waiting_time_s": 0.848,
+      "avg_queue_length": 13.439,
+      "total_co2_g": 104662.052,
+      "avg_travel_time_s": 91.424,
+      "vehicles_completed": 350.8,
+      "vehicles_unfinished": 82.2,
+      "teleports": 0.0,
+      "cumulative_reward": -112.747
+    }
+  },
+  "test_average": {
+    "fixed_5s": {
+      "avg_waiting_time_s": 0.424,
+      "avg_queue_length": 5.886,
+      "total_co2_g": 63553.69,
+      "avg_travel_time_s": 75.309,
+      "vehicles_completed": 239.0,
+      "vehicles_unfinished": 46.333,
+      "teleports": 0.0,
+      "cumulative_reward": -61.25
+    },
+    "fixed_10s": {
+      "avg_waiting_time_s": 0.822,
+      "avg_queue_length": 7.825,
+      "total_co2_g": 64229.352,
+      "avg_travel_time_s": 77.497,
+      "vehicles_completed": 238.267,
+      "vehicles_unfinished": 47.067,
+      "teleports": 0.0,
+      "cumulative_reward": -71.574
+    },
+    "fixed_20s": {
+      "avg_waiting_time_s": 2.091,
+      "avg_queue_length": 12.907,
+      "total_co2_g": 68893.421,
+      "avg_travel_time_s": 86.398,
+      "vehicles_completed": 230.267,
+      "vehicles_unfinished": 55.067,
+      "teleports": 0.0,
+      "cumulative_reward": -102.459
+    },
+    "fixed_30s": {
+      "avg_waiting_time_s": 3.224,
+      "avg_queue_length": 15.198,
+      "total_co2_g": 70000.909,
+      "avg_travel_time_s": 89.35,
+      "vehicles_completed": 226.333,
+      "vehicles_unfinished": 59.0,
+      "teleports": 0.0,
+      "cumulative_reward": -121.615
+    },
+    "fixed_40s": {
+      "avg_waiting_time_s": 4.458,
+      "avg_queue_length": 17.168,
+      "total_co2_g": 72127.845,
+      "avg_travel_time_s": 94.102,
+      "vehicles_completed": 224.067,
+      "vehicles_unfinished": 61.267,
+      "teleports": 0.0,
+      "cumulative_reward": -141.402
+    },
+    "longest_queue": {
+      "avg_waiting_time_s": 0.676,
+      "avg_queue_length": 6.847,
+      "total_co2_g": 63514.019,
+      "avg_travel_time_s": 75.907,
+      "vehicles_completed": 241.067,
+      "vehicles_unfinished": 44.267,
+      "teleports": 0.0,
+      "cumulative_reward": -66.759
+    },
+    "ppo": {
+      "avg_waiting_time_s": 0.568,
+      "avg_queue_length": 6.124,
+      "total_co2_g": 62493.855,
+      "avg_travel_time_s": 74.22,
+      "vehicles_completed": 241.733,
+      "vehicles_unfinished": 43.6,
+      "teleports": 0.0,
+      "cumulative_reward": -63.02
+    }
+  },
+  "best_fixed": "fixed_5s",
+  "ppo_change_percent": {
+    "fixed_5s": {
+      "avg_waiting_time_s": 34.0,
+      "avg_queue_length": 4.0,
+      "total_co2_g": -1.7,
+      "avg_travel_time_s": -1.4
+    },
+    "longest_queue": {
+      "avg_waiting_time_s": -16.0,
+      "avg_queue_length": -10.6,
+      "total_co2_g": -1.6,
+      "avg_travel_time_s": -2.2
+    }
+  }
+}
