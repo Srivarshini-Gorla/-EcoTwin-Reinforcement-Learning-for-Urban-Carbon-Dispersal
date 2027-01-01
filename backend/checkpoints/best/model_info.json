@@ -1,0 +1,39 @@
+{
+  "config_name": "base",
+  "settings": {
+    "lr": 0.0003,
+    "gamma": 0.95,
+    "entropy": 0.01,
+    "hidden": [
+      128,
+      128
+    ],
+    "reward_weights": {}
+  },
+  "seed": 42,
+  "iteration": 30,
+  "env_steps": 120000,
+  "trained_at": "2027-01-01T23:46:08",
+  "validation_score": 0.5844,
+  "validation_score_meaning": "mean ratio to 30 s fixed-time control, lower is better",
+  "validation_ppo": {
+    "avg_waiting_time_s": 0.553,
+    "avg_queue_length": 5.813,
+    "total_co2_g": 62066.463,
+    "avg_travel_time_s": 72.876,
+    "vehicles_completed": 243.889,
+    "vehicles_unfinished": 41.444,
+    "teleports": 0.0,
+    "cumulative_reward": -61.781
+  },
+  "validation_fixed_30s": {
+    "avg_waiting_time_s": 3.115,
+    "avg_queue_length": 14.048,
+    "total_co2_g": 68531.068,
+    "avg_travel_time_s": 86.689,
+    "vehicles_completed": 229.889,
+    "vehicles_unfinished": 55.444,
+    "teleports": 0.0,
+    "cumulative_reward": -116.164
+  }
+}
